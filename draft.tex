@@ -1157,7 +1157,7 @@ Therefore
 \begin{equation}
   \begin{split}
     e^{\xi(\bm{t}, \lambda)} & = \exp\left( \sum_{p=1}^\infty t_p \lambda^p \right)
-    = \exp\left( \sum_{p=1}^\infty \sum_{j=1}^n \frac{1}{p} z^p \lambda^p \right) \\
+    = \exp\left( \sum_{p=1}^\infty \sum_{j=1}^n \frac{1}{p} z_j^p \lambda^p \right) \\
     & = \exp\left( \sum_{j=1}^n \sum_{p=1}^\infty  \frac{1}{p} z_j^p \lambda^p \right)
     = \exp\left( - \sum_{j=1}^n \ln( 1 -  z_j \lambda ) \right) \\
     & =  \prod_{j=1}^n \frac{1}{1 -  z_j \lambda} \; .
@@ -1177,7 +1177,7 @@ result below.
 \begin{proposition}
 \label{prop:integral-rep}
 The tau functions in the alternant form~(\ref{eq:slav-tau-function})
-admits the following integral representation
+admit the following integral representation
 \begin{subequations}
 \begin{equation}
   \label{eq:tau-function-miwa}
@@ -1187,11 +1187,16 @@ admits the following integral representation
 \end{equation}
 where 
 \begin{equation}
+t_p=\frac{1}{p}\sum_{j=1}^{n}z_j^p,\quad
   \xi(\bm{t}, w^{-1}) = \sum_{p=1}^\infty t_p w^{-p} \quad \Leftrightarrow \quad
-  \xi(\bm{z}, w^{-1}) = w^n \prod_{j=1}^n (w - z_j)^{-1} \; . 
+  \exp\xi(\bm{z}, w^{-1}) = w^n \prod_{j=1}^n (w - z_j)^{-1} \; . 
 \end{equation}
-In the above integral, we consider that integration curve \(\gamma_k\)
-encloses all poles except the Bethe root \(v_k\).
+\textcolor{red}{Here, the exponential is understood through its meromorphic continuation given by
+  the rational expression above.  Moreover, the \(z_j\) are assumed to be pairwise distinct. For
+  each \(k\), the contour \(\gamma_k\) is a positively oriented simple closed contour enclosing all
+  \(z_j\), with none on the contour.  We assume that \(\Omega_k(w)=\mathcal{Y}_k(w)/(w-v_k)\),
+  extended across its removable singularity at \(w=v_k\), is holomorphic on and inside
+  \(\gamma_k\).}
 \end{subequations}
 \end{proposition}
 
@@ -1207,14 +1212,14 @@ integral~(\ref{eq:tau-function-miwa}) becomes
     \oint_{\gamma_k} \frac{d w}{2\pi i}
     \prod_{l=1}^n \frac{1}{w - z_l} \frac{w^{n-j}\mathcal{Y}_k(w)}{w - v_k} \right) \; . 
 \end{equation}
-Since \(n \geq j\), the point \(w = 0\) is not a pole of the
-integrand. All in all, the integration contour \(\gamma_k\) encloses
-the points \(\{z_j\}_{j=1}^n\).
+Since \(n-j\geq 0\), the factor \(w^{n-j}\) introduces no pole at the origin.  All in all, the
+integration contour \(\gamma_k\) encloses the points \(\{z_j\}_{j=1}^n\).
 
-Let us define the matrix\footnote{
-The choice of the transposition is an aesthetic one. We want 
-to derive a result expressed as a matrix product with the components \(\Omega_{kl}\) on the left.}
-\(\bm{\mathcal{K}}^T\) by its components as follows:
+\textcolor{blue}{Let us define the matrix \(\bm{\mathcal{K}}\), with
+\(k\) labeling rows and \(j\) labeling columns, by the following components.
+We use this same index convention for
+\(\widetilde{\bm{\mathcal{K}}}\), \(\widehat{\bm{\mathcal{K}}}\), and
+\(\check{\bm{\mathcal{K}}}\) below:}
 \begin{equation}
 \label{eq:k-matrix}
     \mathcal{K}_{kj} = 
@@ -1233,8 +1238,14 @@ We can now carry out the integration
 where in the second line we have used the \(\bm{\Omega}\)-matrix
 defined in~(\ref{eq:omega-matrix}).
 
-We can now see that the matrix \(\bm{\mathcal{K}}\) can be understood
-as the product of two other matrices. Consequently, we have
+{\color{blue}
+Thus the matrix product is
+\begin{equation}
+  \bm{\mathcal{K}}=\bm{\Omega}A,\qquad
+  A_{\ell j}=\frac{z_\ell^{n-j}}{\prod_{s\ne\ell}(z_\ell-z_s)}\; .
+\end{equation}
+}
+Consequently, we have
 \begin{equation}
   \begin{split}
   \det \bm{\mathcal{K}} & = \det(\bm{\Omega}) \det_{l,j}\left( \frac{z_l^{n-j}}{\prod_{j\neq l} (z_l - z_j)}\right) \\
@@ -1261,13 +1272,36 @@ preciselly the expression~(\ref{eq:slav-tau-function}) for a fixed
 
 \begin{lemma}
 \label{lemma:k-invert}
-The matrix \(\bm{\mathcal{K}}\) defined via~(\ref{eq:k-matrix}) is
-invertible. This follows immediately from the relation
-\(\bm{\tau}(\bm{z}, \bm{v}) = \det \bm{\mathcal{K}}\).
+\textcolor{red}{The matrix \(\bm{\mathcal{K}}\) defined via~(\ref{eq:k-matrix}) is invertible if and only if
+\(\bm{\tau}(\bm{z}, \bm{v})\neq 0\). This follows immediately from the relation \(\bm{\tau}(\bm{z},
+\bm{v}) = \det \bm{\mathcal{K}}\).}
 \end{lemma}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Baker-Akhiezer in \(z\)-coordinates}
+
+{\color{blue}
+To define the shift away from the Miwa locus, we first specify an extension to
+independent times. With \(\bm v\) fixed, assume that the holomorphic extensions
+of all \(\Omega_k(w)\) are holomorphic in a disk \(|w|<R\) containing the
+origin and all \(z_s\). Choose a fixed positively oriented circle
+\(\gamma:|w|=r\), with \(\max_s|z_s|<r<R\), and set
+\(\gamma_k=\gamma\) for every \(k\). We define
+\begin{equation}
+\label{eq:tau-independent-times}
+  \bm\tau(\bm t,\bm v)
+  :=\det_{k,j}\left[
+    \oint_{\gamma}\frac{dw}{2\pi i}\,
+    e^{\xi(\bm t,w^{-1})}w^{-j}\Omega_k(w)
+  \right].
+\end{equation}
+For independent times, the exponential and the integrals are interpreted
+coefficientwise as formal power series in \(\bm t\). At the Miwa specialization,
+the exponential is represented by the rational function in
+Proposition~\ref{prop:integral-rep}, and that proposition identifies this
+determinant with the original alternant quotient. We use this extension in the
+shifted expression below, keeping the contour fixed under the shift.
+}
 
 The Baker-Akhiezer (BA) function is defined through the
 Japanese formula~\cite{Babelon:2003qtg, Harnad:2021tau, Zabrodin2018}.
@@ -1279,7 +1313,7 @@ Japanese formula~\cite{Babelon:2003qtg, Harnad:2021tau, Zabrodin2018}.
 where 
 \begin{equation}
   \bm{t} - [\lambda^{-1}] = 
-  \{t_1 - \lambda^{-1}, t_2 - \lambda^{-2}/ 2 ,  t_2 - \lambda^{-3}/3, \dots,  t_p - \lambda^{-p}/p, \dots \}\; .
+  \{t_1 - \lambda^{-1}, t_2 - \lambda^{-2}/ 2 ,  \textcolor{blue}{t_3 - \lambda^{-3}/3}, \dots,  t_p - \lambda^{-p}/p, \dots \}\; .
 \end{equation}
 We can write these components as
 \begin{equation}
@@ -1322,11 +1356,20 @@ where we have defined the functions
   \widehat{\mathcal{Y}}_k(w; \lambda)
   = \frac{( \lambda w - 1)}{\lambda} \mathcal{Y}_k(w) \; , \qquad k =1, \dots, n\;. 
 \end{equation}
-From these expressions, it is easy to see that for \(j = n\), the
-point \(w = 0\) is a pole, and we must include it in the integration
-contour \(\gamma_k\).
+{\color{blue}
+For the following decomposition into separate residues at the origin and at
+the \(z_s\), assume additionally that \(z_s\ne0\) for all \(s\).
+The shift multiplies the unshifted integrand by \(1-1/(\lambda w)\).
+For \(j=n\), this can introduce a simple pole at \(w=0\), with residue
+\begin{equation}
+  -\frac{\Omega_k(0)}{\lambda\prod_{s=1}^{n}(-z_s)}\; .
+\end{equation}
+This pole is absent if \(\Omega_k(0)=0\). The origin is already enclosed by
+the fixed contour prescribed in~\eqref{eq:tau-independent-times}; hence its
+residue, when nonzero, contributes to the shifted integral.
+}
 
-Define the matrix \(\widetilde{\bm{\mathcal{K}}}^T\) by its components
+Define the matrix \textcolor{blue}{\(\widetilde{\bm{\mathcal{K}}}\)} by its components
 \begin{equation}
 \label{eq:k-tilde}
   \begin{split}
@@ -1351,16 +1394,16 @@ the point \(w = 0\), and
   = \frac{1}{z_\ell} \frac{\widehat{\mathcal{Y}}_k(z_\ell, \lambda)}{z_\ell - v_k}
   = \frac{(\lambda z_\ell -1)}{\lambda z_\ell} {\Omega}_{k\ell} 
 \; , \qquad 
- F_k(\lambda) = (-1)^{n+1} \frac{\widehat{\mathcal{Y}}_k(0; \lambda)}{v_k }  \prod_{s=1}^n z_s^{-1} \; .
+ \textcolor{blue}{F_k(\lambda) = -\frac{\Omega_k(0)}{\lambda\prod_{s=1}^{n}(-z_s)}} \; .
 \end{equation}
 Moreover, it is also convenient to define the matrix
 \(\widehat{\bm{\Omega}}\) formed by the components
 \(\widehat{\Omega}_{ij}\) and
-the vector \(\bm{F} = (F_1, \dots , F_n)\), 
+the vector \textcolor{blue}{\(\bm{F} = (F_1, \dots , F_n)^T\)}, 
 with the components defined above in~(\ref{eq:omehat-comp}).
 
 Additionally, let us define yet another matrix,
-\(\widehat{\bm{\mathcal{K}}}^T\), by
+\textcolor{blue}{\(\widehat{\bm{\mathcal{K}}}\)}, by
 \begin{equation}
     \widehat{\mathcal{K}}_{kj} = 
     \sum_{\ell = 1}^n  \widehat{\Omega}_{k \ell}
@@ -1369,20 +1412,20 @@ Additionally, let us define yet another matrix,
 
 We conclude that \(\widetilde{\bm{\mathcal{K}}}\) can be derived from
 \(\widehat{\bm{\mathcal{K}}}\) by adding, component-wise, the vector
-\(\bm{F} = (F_1, \dots , F_n)\) to the \(n\)-th row.  We write this
+\textcolor{blue}{\(\bm{F} = (F_1, \dots , F_n)^T\)} to the \textcolor{blue}{\(n\)-th column}.  We write this
 operation as
 \begin{equation}
-  \widetilde{\bm{\mathcal{K}}} = \widehat{\bm{\mathcal{K}}} + \bm{0}_{[ \bm{F} \to n\text{-row}]}\; . 
+  \widetilde{\bm{\mathcal{K}}} = \widehat{\bm{\mathcal{K}}} + \bm{0}_{[ \bm{F} \to \textcolor{blue}{n\text{-column}}]}\; . 
 \end{equation}
-Here we use the notation \(\mathcal{\bm{A}}_{[ \bm{F} \to j\text{-row}]}\) 
-to denote the replacement of the \(j\)-th row of the matrix 
+Here we use the notation \(\mathcal{\bm{A}}_{[ \bm{F} \to \textcolor{blue}{j\text{-column}}]}\) 
+to denote the replacement of the \textcolor{blue}{\(j\)-th column} of the matrix 
 \(\mathcal{\bm{A}}\) with the vector \(\bm{F}\). In the expression above, 
 we have considered this operation with the null matrix \(\bm{0}\).
 By the multilinearity of the determinant, we finally have
 \begin{equation}
   \det \widetilde{\bm{\mathcal{K}}} = 
     \det \widehat{\bm{\mathcal{K}}} + 
-    \det \widehat{\bm{\mathcal{K}}}_{[\bm{F} \to n\text{-row}]}\; .
+    \det \widehat{\bm{\mathcal{K}}}_{[\bm{F} \to \textcolor{blue}{n\text{-column}}]}\; .
 \end{equation}
 
 It is now easy to see that \(\det \widehat{\bm{\mathcal{K}}}\) is
@@ -1417,11 +1460,19 @@ function as
   e^{\xi(\bm{t}, \lambda)}  \left[ 1 + 
   \sum_{p=1}^n (-1)^p \lambda^{-p} \sigma_p^{(n)}(\bm{z}^{-1})
     + \frac{1}{\bm{\tau}(\bm{z}, \bm{v})}
-    \det \widehat{\bm{\mathcal{K}}}_{[\bm{F} \to n\text{-row}]}
+    \det \widehat{\bm{\mathcal{K}}}_{[\bm{F} \to \textcolor{blue}{n\text{-column}}]}
   \right]\; .
 \end{equation}
-From this expression we can see that all the poles are located at the
-point \(\lambda = 0\).
+{\color{blue}
+For fixed parameters with \(\bm\tau(\bm z,\bm v)\ne0\), the reduced
+Baker--Akhiezer function \(e^{-\xi(\bm t,\lambda)}\psi\) is a polynomial
+in \(\lambda^{-1}\) of degree at most \(n\). Its only possible pole is
+therefore at \(\lambda=0\). This statement does not apply to the full
+function \(\psi\): at Miwa times, the meromorphic continuation of
+\(e^{\xi(\bm t,\lambda)}=\prod_s(1-z_s\lambda)^{-1}\) can introduce
+additional poles at \(\lambda=z_s^{-1}\), unless they are canceled by
+zeros of the reduced function.
+}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1429,7 +1480,7 @@ point \(\lambda = 0\).
 
 In this section, we find a better expression for the Baker-Akhiezer
 function. Our main goal now is to reconsider the above calculations
-using the Miwa coordinates.
+\textcolor{blue}{using the independent KP times}.
 
 Let us begin our exploration with the definitions~(\ref{eq:k-matrix})
 and~(\ref{eq:k-tilde}). Let us write
@@ -1440,12 +1491,20 @@ and~(\ref{eq:k-tilde}). Let us write
     e^{\xi(\bm{t}, w^{- 1})} \frac{w^{-j -1 }\mathcal{Y}_k(w)}{w - v_k} \; .
 \end{equation}
 Therefore, let us define one more matrix,
-\(\check{\bm{\mathcal{K}}}^T\), with components given by
+\textcolor{blue}{\(\check{\bm{\mathcal{K}}}\)}, with components given by
 \begin{equation}
-  \check{\mathcal{K}}_{jk} =
+  \textcolor{blue}{\check{\mathcal{K}}_{kj}} =
   - \oint_{\gamma_k} \frac{dw}{2\pi i}
     e^{\xi(\bm{t}, w^{- 1})} \frac{w^{-j -1 }\mathcal{Y}_k(w)}{w - v_k} \; .
 \end{equation}
+{\color{blue}
+With the contour held fixed, coefficientwise differentiation of the formal
+exponential with respect to \(t_1\) introduces a factor \(w^{-1}\).
+Consequently,
+\begin{equation}
+  \check{\bm{\mathcal{K}}}=-\partial_{t_1}\bm{\mathcal{K}}\; .
+\end{equation}
+}
 Therefore,~(\ref{eq:ktilde-split}) becomes
 \begin{equation}
   \widetilde{\mathcal{K}}_{kj} = 
@@ -1458,8 +1517,12 @@ that yields
   \bm{\mathcal{K}} + \frac{1}{\lambda}
   \check{\bm{\mathcal{K}}}\; .
 \end{equation}
-Moreover, by Lemma~\ref{lemma:k-invert}, \(\bm{\mathcal{K}}\) is
-invertible; therefore,
+\textcolor{blue}{We work where \(\bm\tau(\bm t,\bm v)\ne0\).
+Since the independent-time definition also gives
+\(\bm\tau=\det\bm{\mathcal{K}}\), the same criterion as in
+Lemma~\ref{lemma:k-invert} ensures that \(\bm{\mathcal{K}}\) is invertible.
+For formal times, the following identities are understood after adjoining
+\((\det\bm{\mathcal{K}})^{-1}\). Therefore,}
 \begin{equation}
   \widetilde{\bm{\mathcal{K}}} = 
   \bm{\mathcal{K}}\left( \mathbb{1} + 
@@ -1486,6 +1549,23 @@ where \(\bm{\mathcal{M}} =
 \bm{\mathcal{K}}^{-1}\check{\bm{\mathcal{K}}}\) is a
 finite-dimensional matrix depending on the coordinates
 \(\bm{t}\).
+{\color{blue}
+In particular,
+\begin{equation}
+  \bm{\mathcal{M}}
+  =-\bm{\mathcal{K}}^{-1}\partial_{t_1}\bm{\mathcal{K}}\; .
+\end{equation}
+The coefficient of \(\lambda^{-1}\) in the reduced Baker--Akhiezer
+function provides a check of the sign:
+\begin{equation}
+  \xi_1(\bm t)=\operatorname{Tr}\bm{\mathcal{M}}
+  =-\operatorname{Tr}\!\left(
+    \bm{\mathcal{K}}^{-1}\partial_{t_1}\bm{\mathcal{K}}\right)
+  =-\partial_{t_1}\log\bm\tau(\bm t,\bm v)\; .
+\end{equation}
+This agrees with the first-order expansion of
+\(\bm\tau(\bm t-[\lambda^{-1}],\bm v)/\bm\tau(\bm t,\bm v)\).
+}
 
 Let us now use the elementary property
 \begin{subequations}
@@ -1498,9 +1578,11 @@ Let us now use the elementary property
   \end{split}
 \end{equation}
 \end{subequations}
-where \(\bm{\mu} = \{\mu_l\}_{l=1}^n\) are the eigenvalues of the
-matrix \(\bm{\mathcal{M}}\), and these obviously depend on the Bethe
-roots \(\bm{v}\) and parameters \(\bm{t}\).  Therefore, we have
+\textcolor{blue}{Here \(\bm\mu=\{\mu_l\}_{l=1}^n\) denotes the eigenvalues
+of \(\bm{\mathcal{M}}\), counted with algebraic multiplicity; no
+diagonalizability assumption is required. They depend on \(\bm v\) and
+\(\bm t\). All logarithmic expansions here and below are understood
+formally in \(\lambda^{-1}\).} Therefore, we have
 \begin{equation}
   \label{eq:ba-standard}
   \psi(\bm{t},\bm{v}; \lambda) = e^{\xi(\bm{t}, \lambda)}
@@ -1519,8 +1601,26 @@ Alternatively, we can also express the determinant as
 \end{equation}
 where we define the coordinates as 
 \begin{equation}
-q_k = \frac{1}{k} \sum_{l=1}^n \mu_l^k\; .
+q_k = \frac{1}{k} \sum_{l=1}^n \mu_l^k
+\textcolor{blue}{=\frac{1}{k}\operatorname{Tr}\bm{\mathcal{M}}^k}\; .
 \end{equation}
+
+{\color{blue}
+We define \(\sigma_k(\bm q)\) by the generating function
+\begin{equation}
+  \sum_{k\geq0}\sigma_k(\bm q)x^k
+  :=\exp\left[\sum_{r\geq1}(-1)^{r-1}q_r x^r\right],
+  \qquad \sigma_0(\bm q)=1\; .
+\end{equation}
+These are the elementary symmetric functions expressed in the normalized
+power-sum coordinates \(q_r\), rather than elementary symmetric polynomials
+in the entries of \(\bm q\). For example,
+\begin{equation}
+  \sigma_1(\bm q)=q_1,\qquad
+  \sigma_2(\bm q)=\frac{q_1^2}{2}-q_2,\qquad
+  \sigma_3(\bm q)=\frac{q_1^3}{6}-q_1q_2+q_3\; .
+\end{equation}
+}
 
 Then, we write the Baker-Akhiezer as 
 \begin{equation}
@@ -1529,11 +1629,20 @@ Then, we write the Baker-Akhiezer as
   \left(1 + \sum_{k\geq 1} \frac{\sigma_k(\bm{q}(\bm{t}))}{\lambda^k} 
   \right)\; .
 \end{equation}
-Notice that this second expression does not explicitly depend on the
-size \( n \) of the Slavnov product. Consequently, the functions \(
-\xi_k(\bm{t}) \) can be expressed in terms of the coordinates \(
-\bm{q} \), that is, \( \xi_k(\bm{t}) \equiv \sigma_k(\bm{q}) \), where
-the parameter \( n \) is now implicitly contained in their definition.
+{\color{blue}
+At the specialization \(q_r=r^{-1}\sum_{l=1}^n\mu_l^r\), the generating
+function becomes
+\begin{equation}
+  \sum_{k\geq0}\sigma_k(\bm q)x^k
+  =\prod_{l=1}^n(1+\mu_l x)\; .
+\end{equation}
+Thus \(\xi_k(\bm t)=\sigma_k(\bm q)=\sigma_k^{(n)}(\bm\mu)\) for
+\(1\leq k\leq n\), while \(\sigma_k(\bm q)=0\) for \(k>n\).
+Although~\eqref{eq:ba-nindependent} suppresses the explicit upper summation
+limit, it remains a finite expansion: the specialized coordinates \(q_r\)
+retain the dependence on \(n\) and enforce the truncation. This rewriting
+alone does not define an \(n\to\infty\) limit.
+}
 
 Let us now briefly discuss the meaning of these expressions. We first
 observe that the Baker--Akhiezer function~(\ref{eq:ba-standard}) is in
@@ -1544,30 +1653,67 @@ field can then be obtained from
 \begin{equation}
   u = -2\, \partial_{t_1} \xi_1(\bm{t})\;.
 \end{equation}
+\textcolor{blue}{With this normalization, the identity
+\(\xi_1=-\partial_{t_1}\log\bm\tau\) gives
+\(u=2\partial_{t_1}^2\log\bm\tau\).}
 
-In this form, it becomes clear that these solutions define a
-generalization of the soliton-like solutions of the KP hierarchy
-discussed in~\cite{Zabrodin2018}. In particular, we identify \( n \)
-functions
+{\color{blue}
+The moment determinant also implies a contour orthogonality relation.
+To derive it, define the column vectors \(\bm m_j\), for \(j\geq1\), by
+\begin{equation}
+  (\bm m_j)_k=\oint_\gamma\frac{dw}{2\pi i}\,
+  e^{\xi(\bm t,w^{-1})}w^{-j}\Omega_k(w)\; .
+\end{equation}
+Then \(\bm{\mathcal K}=(\bm m_1,\dots,\bm m_n)\) and
+\(-\check{\bm{\mathcal K}}=(\bm m_2,\dots,\bm m_{n+1})\).
+On the domain where \(\bm\tau\ne0\), write
+\(\bm c=\bm{\mathcal K}^{-1}\bm m_{n+1}\). The matrix
+\(C=-\bm{\mathcal M}\) has columns
+\((\bm e_2,\dots,\bm e_n,\bm c)\), where \(\bm e_j\) are the standard
+basis vectors. Its characteristic polynomial gives
+\begin{equation}
+  \det(I-wC)=1-c_nw-c_{n-1}w^2-\cdots-c_1w^n\; .
+\end{equation}
+Since \(\bm m_{n+1}=\sum_{j=1}^n c_j\bm m_j\), it follows that
+\begin{equation}
+  \oint_\gamma\frac{dw}{2\pi i}\,
+  w^{-n-1}\psi(\bm t,\bm v;w^{-1})\Omega_k(w)=0,
+  \qquad k=1,\dots,n\; .
+\end{equation}
+Indeed, inserting
+\(\psi(\bm t,\bm v;w^{-1})=e^{\xi(\bm t,w^{-1})}\det(I-wC)\)
+reduces the integral to the \(k\)-th component of
+\(\bm m_{n+1}-\sum_{j=1}^n c_j\bm m_j\).
+All integrals retain the fixed-contour, coefficientwise prescription above.
+In the notation
 \begin{equation}
   \varrho_k(\lambda) = \frac{\mathcal{Y}_k(\lambda)}{\lambda - v_k}\;, \qquad k = 1, \dots, n\;,
 \end{equation}
-such that
+the relation reads
 \begin{equation}
-  \oint_{\gamma_k} \frac{d\lambda}{2\pi i}\, \psi(\bm{t}, \bm{v}; \lambda^{-1})\, \varrho_k(\lambda) = 0\;, 
+  \oint_{\gamma_k} \frac{d\lambda}{2\pi i}\, \lambda^{-n-1}
+  \psi(\bm{t}, \bm{v}; \lambda^{-1})\, \varrho_k(\lambda) = 0\;, 
 \end{equation}
-so that the tau-function~(\ref{eq:tau-function-miwa}) is simply
+while the defining moment determinant is
 \begin{equation}
   \bm{\tau}(\bm{t}, \bm{v}) =
     \det_{j,k}\left(
     \oint_{\gamma_k} \frac{d \lambda}{2\pi i} e^{\xi(\bm{t}, \lambda^{-1})} \lambda^{-j}\varrho_k(\lambda) \right)\; ,
 \end{equation}
-This construction extends the soliton-like solutions described in~\cite{Zabrodin2018}.
+The finite expansion of the reduced Baker--Akhiezer function and the
+orthogonality relation are consequences of this moment construction.
+A precise comparison with the soliton-like solutions
+of~\cite{Zabrodin2018} is needed before asserting that this construction
+extends that class.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Remarks}
 
 Let us finish this section with two important observations. 
 
-\begin{remark}
-
+\begin{remark}[Grassmannian Realization]
 First, let us observe that the functions \( \mathcal{Y}_k(\lambda) \)
 in~(\ref{eq:om-def}) are defined by the absence of the Bethe root \(
 v_k \). As a result, there is no limiting procedure in \( \lambda \)
@@ -1600,7 +1746,7 @@ justification of this heuristic argument, as well as a clearer proof
 that this embedding is appropriate.
 \end{remark}
 
-\begin{remark}
+\begin{remark}[Large-n limit and thermodynamic interpretation]
 In this work, we have restricted ourselves to the analysis of finite
 \( n \). However, the limit \( n \to \infty \) is fundamental for a
 deeper understanding of the embedding of these solutions within the
