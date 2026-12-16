@@ -30,21 +30,20 @@ Volta Redonda, RJ, Brazil}
 \begin{abstract}
  Connections between classical and quantum integrable systems are
  analyzed from the viewpoint of partially off-shell scalar products of
- Bethe states, the so called Slavnov products. It is well known that,
- modulo model dependent aspects, the functional structure of Slavnov
+ Bethe states, the \textcolor{blue}{so-called} Slavnov products. It is well known that,
+ modulo \textcolor{blue}{model-dependent} aspects, the functional structure of Slavnov
  products generally takes the form of determinants. Building on recent
  results on the structure of rational and trigonometric models, we
- show that, provided certain conditions are satisfied, the Slavnov
- products of quantum integrable systems can be interpreted as tau
- functions of the KP hierarchy, thus extending known results in a more
- general setting.  In light of this, we begin by analyzing the
+ show that, provided certain conditions are satisfied, \textcolor{blue}{the normalized
+ Slavnov products of the rational models considered here} can be
+ interpreted as tau functions of the KP hierarchy.  In light of this, we begin by analyzing the
  classical features of these tau functions, particularly the types of
  classical solutions defined by the Slavnov products. We show that
- Slavnov products can be expanded in terms of other tau functions.  We
- also show that their homogeneous limit yields a Wronskian-type
- solution of the KP hierarchy, where the Wronskian is constructed from
+ \textcolor{blue}{these normalized products} can be expanded in terms of other tau functions.  We
+ also show that their homogeneous limit yields a \textcolor{blue}{Wronskian
+ representation of a particular specialization of the KP tau function}, where the Wronskian is constructed from
  functions related to the eigenvalues of the transfer matrices.
- Finally, we compute the Baker-Akhiezer functions associated with
+ Finally, we compute the \textcolor{blue}{Baker--Akhiezer} functions associated with
  these tau functions and show that, apart from a universal
  multiplicative factor, they admit a closed determinantal
  representation.
@@ -69,117 +68,68 @@ Volta Redonda, RJ, Brazil}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\todo[inline]{I need to check the abstract and intro later}
-One important ingredient in the Algebraic Bethe Ansatz is the scalar
-product of Bethe states. This object plays a central role in the
-analysis of quantum integrable systems. Many important results have
-been collected on this topic, see~\cite{Korepin:1993kvr} and
-references therein. In this text, we focus on a powerful and elegant
-aspect of these products: scalars products in the algebraic Bethe
-ansatz can be expressed in terms of determinants.
+{\color{blue}
+In the Algebraic Bethe Ansatz, scalar products of Bethe states enter
+the calculation of norms and correlation functions~\cite{Korepin:1993kvr}.
+Of particular interest here is the scalar product of an on-shell
+Bethe state with an off-shell state, which we refer to as the
+\emph{Slavnov product}~\cite{Slavnov1989}. Once the Bethe roots of
+the on-shell state are fixed, the spectral parameters of the other
+state remain free. In this work, we study how the dependence on these
+parameters gives rise to a tau function of the
+Kadomtsev--Petviashvili (KP) hierarchy.
 
-More specifically, we investigate a very special type of correlation
-function in quantum integrable systems, the so called \emph{Slavnov
-product}~\cite{Slavnov1989}. These objects can be seen as building
-blocks of more sophisticated correlation functions and are
-instrumental in the study of norms of Bethe wave
-functions~\cite{Korepin:1993kvr}. But more importantly for the
-purposes of the present work, Slavnov products seem to be a bridge
-connecting quantum and classical integrable system. This is the
-problem we explore in this work.
-
-Connections between classical and quantum integrable systems are a
-long-standing research area, and have been addressed from a wide range
-of perspectives~\cite{Wu:1975mw, Its:1992bj, korepin2000the, Foda2009,
+The relation between quantum and classical integrable systems has
+been investigated from several
+perspectives~\cite{Wu:1975mw, Its:1992bj, korepin2000the, Foda2009,
   Alexandrov:2011aa, Zabrodin:2012vj, Alexandrov:2013hca}.
-In~\cite{Foda:2009zz}, the authors started the analysis of the
-connections between the Slavnov products of the Heisenberg XXZ spin
-chain and the Kadomtsev–Petviashvili (KP) classical integrable
-hierarchy. Their analysis has been extended in several different
-directions and applications, for example~\cite{Wheeler:2010vmq,
+For the Heisenberg XXZ spin chain, the connection between Slavnov
+products and KP tau functions was studied in~\cite{Foda:2009zz}.
+For further developments and applications, see~\cite{Wheeler:2010vmq,
   Foda:2010, Takasaki:2010qm, Foda:2012wn, Foda:2012wf}.
-In~\cite{Araujo:2021ghu, Araujo:2024klz}, the author of the current
-paper also investigated some aspects of this research problem. In
-particular, the relation between integrable hierarchies and quantum
-integrable systems such as the Q-Boson integrable system and the
-Temperley-Lieb open spin chains.
+Related questions for the \(Q\)-boson model and open Temperley--Lieb
+spin chains were considered in~\cite{Araujo:2021ghu, Araujo:2024klz}.
 
-The main ingredients for the Slavnov product are the Bethe
-wavefunctions themselves. As such, the specific details of these
-objects depend on the model, symmetries and their representations, and
-on the boundary conditions. Nevertheless, the general
-functional structure of Slavnov products across radically
-different models is basically the same. More specifically, modulo some
-multiplicative factors, all these expressions take the form of
-determinants, and it is this basic property that allows us to
-manipulate these objects and prove that they are KP and/or Toda tau
-functions.
+We start from the determinant formula of
+Belliard and Slavnov~\cite{Belliard:2019bfz}. We restrict the analysis
+to the rational models described in Section~2. The feature of their
+representation that we exploit is particularly simple. With the
+on-shell parameters \(\bm v\) fixed, each column of the normalized
+determinant is obtained by evaluating the same set of functions
+\(\Omega_1,\ldots,\Omega_n\) at a single off-shell parameter. Thus
+the normalized Slavnov product takes the form
+\[
+  \bm{\tau}(\bm z,\bm v)
+  =\frac{\det_{1\leq j,k\leq n}\Omega_j(z_k)}{\Delta(\bm z)},
+  \qquad
+  \Delta(\bm z)=\prod_{j>k}(z_j-z_k).
+\]
+This alternant quotient allows us to identify the \(z_k\) as Miwa
+variables. In the polynomial case, the connection with the KP
+hierarchy can be read directly from the coefficients of the
+\(\Omega_j\). The maximal minors of their coefficient matrix give
+the Schur coefficients of the tau function in independent KP times.
 
-Belliard and Slavnov~\cite{Belliard:2019bfz} have thoroughly
-investigated this property for models with rational and trigonometric
-\(R\)-matrices, and basically answered ``\emph{why scalar products in
-the Algebraic Bethe Ansatz have determinant representations}''. Using
-their results, we now want to understand ``\emph{why and how (some)
-scalar products in the Algebraic Bethe Ansatz are KP and Toda tau
-functions}''. We prove that, as long as the integrable system
-satisfies the conditions established in~\cite{Belliard:2019bfz} --
-along with some additional restrictions -- the Slavnov product is
-guaranteed to satisfy the KP integrable hierarchy.
+We then ask what information about the associated Baker--Akhiezer
+function can be extracted from the same functions \(\Omega_j\).
+By writing the tau function as a determinant of contour moments,
+we can implement the shift of the KP times in the Japanese formula
+as a shift of the moment columns. This gives both a finite determinant
+for the reduced Baker--Akhiezer function and a contour orthogonality
+relation.
 
-Having established this result, we proceed to analyze the classical
-aspects of the tau functions defined via Slavnov products. Our initial
-observation is that these tau functions differ from those studied
-in~\cite{Segal:1985aga, Kharchev:1991cy, Alexandrov:2014cwa}, whose
-origin lies in matrix model analysis. We also explore the possibility
-of a solitonic origin; to this end, we compute the homogeneous limit
-and find that it defines a Wronskian-type solution of the tau
-function~\cite{Kodama2018}. Finally, to further investigate its
-nature, we begin the computation of the Baker-Akhiezer function using
-the Japanese formula.
-
-Let us now provide a brief overview of the content and structure of
-our work. In Section 2, we offer a review of the main findings
-presented in the work of Belliard and
-Slavnov~\cite{Belliard:2019bfz}. In addition, we use this section to
-carefully establish and clarify the notation that will be employed
-throughout the remainder of this paper, as well as in related future
-investigations.
-
-Section 3 presents two new results and a conjecture. First, we rewrite
-relevant formulas established in~\cite{Belliard:2019bfz} and prove
-that these Slavnov products are KP tau functions expressed in terms of
-alternant determinants. We also discuss some contrasts between this
-formula and certain results that have previously appeared in matrix
-theory investigations.  These tau functions are written in terms of
-two sets of parameters. The first set consists of arbitrary complex
-numbers, and the second set consists of the Bethe roots of the spin
-chain. In Section 3, we also find a basis for the Slavnov products,
-and this basis is itself formed by tau functions. The results of
-Section 3 allow us to investigate the case where the complex
-parameters are close to the Bethe roots.
-
-In this section, we also conjecture (and only present some general
-evidence) that these tau functions indicate that we are, in fact,
-dealing with a multicomponent KP hierarchy, and that the linear
-equations discussed by Belliard and Slavnov~\cite{Belliard:2019bfz}
-describe a reduction of this larger integrable hierarchy.
-
-Section 4 discusses the homogeneous limit of the Slavnov product,
-which is relevant for investigating the solitonic aspects of these tau
-functions. In this limit, all complex parameters condense to a single
-value, and we show that the tau functions define a Wronskian solution
-of the KP integrable hierarchy, where the Wronskian is constructed
-from functions related to the eigenvalues of the transfer
-matrix. Section~5 presents explicit examples, and we observe that even
-in these cases, the expressions for the tau functions become
-overwhelmingly complex very quickly.
-
-Finally, in Section 5, we use the Japanese formula to investigate the
-Baker–Akhiezer function associated with these tau functions. Using
-known integral formulas for the tau functions, we write them in terms
-of Miwa coordinates. The most important result in this section is the
-explicit expressions for the Baker–Akhiezer functions. We discuss some
-interesting consequences and open problems in Section 7.
+The paper is organized as follows. In Section~2, we review the
+determinant representation and specify the normalization of the
+Slavnov product. In Section~3, we derive the alternant formula and
+expand it in terms of tau functions associated with its minors.
+Section~4 treats the homogeneous limit of the off-shell parameters
+and relates the resulting Wronskian to a specialization of the
+KP times. In Section~5, we derive the moment representation and
+study the Baker--Akhiezer function, first in Miwa variables and then
+in independent times. We conclude that section with remarks on the
+Grassmannian realization and the large-\(n\) limit. Section~6
+discusses the results and some open questions.
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1714,83 +1664,84 @@ extends that class.
 Let us finish this section with two important observations. 
 
 \begin{remark}[Grassmannian Realization]
-First, let us observe that the functions \( \mathcal{Y}_k(\lambda) \)
-in~(\ref{eq:om-def}) are defined by the absence of the Bethe root \(
-v_k \). As a result, there is no limiting procedure in \( \lambda \)
-that connects different functions \( \mathcal{Y}_k(\lambda) \). Our
-goal is to find an appropriate embedding of this system into the Sato
-Grassmannian. In the case of the XXX model, Belliard and Slavnov have
-shown in~\cite{Belliard:2019bfz} that the functions \(
-\mathcal{Y}(\lambda) \) are polynomials of degree \( 2n + 1 \).
-
-Let us consider the sum
+{\color{blue}
+Let us return to the polynomial realizations considered in Section~4.
+For fixed \(\bm{v}\), write
 \begin{equation}
-  \sum_{k=1}^n \mathcal{Y}_k(\lambda) = a_{2n+1} \lambda^{2n+1} + \mathcal{O}(\lambda^{2n})\;,
+  \Omega_j(z)=\sum_{m=0}^{L+n-1}a_{jm}z^m,
+  \qquad j=1,\ldots,n,
 \end{equation}
-where \( a_{2n+1} \) is the coefficient of the highest-degree term and
-depends on the Bethe roots \( \bm{v} \). We then define the function
+and assume that the \(\Omega_j\) are linearly independent. In the
+monomial basis, the rows of \(A=(a_{jm})\) then represent the point
+\[
+  W_{\bm{v}}=\operatorname{span}_{\mathbb{C}}\{\Omega_1,\ldots,\Omega_n\}
+  \in\operatorname{Gr}(n,L+n).
+\]
+To identify its Pl\"ucker coordinates, let \(Z_{mk}=z_k^m\), with
+\(0\leq m\leq L+n-1\) and \(1\leq k\leq n\). Since
+\(\bm{\Omega}=AZ\), the Cauchy--Binet formula gives
 \begin{equation}
-  \phi_1(\lambda) = \frac{1}{a_{2n+1}} \sum_{k=1}^n \mathcal{Y}_k(\lambda)
-  = \lambda^{2n+1} \left( 1 + \mathcal{O}(\lambda^{-1}) \right)\;.
+  \bm{\tau}(\bm{z},\bm{v})
+  =\sum_{0\leq m_1<\cdots<m_n\leq L+n-1}
+    \det_{i,j}(a_{i,m_j})\,
+    \frac{\det_{i,j}(z_j^{m_i})}{\Delta(\bm{z})}.
 \end{equation}
-Next, we define \( n-1 \) additional functions \( \phi_j(\lambda) \)
-as
+Setting \(m_i=\lambda_{n-i+1}+i-1\) gives a bijection between
+these sequences and the partitions \(\lambda\subseteq[n,L]\).
+With our convention \(\Delta(\bm{z})=\det_{i,j}(z_j^{i-1})\),
+the quotient in the sum is \(s_\lambda(\bm{z})\). Thus the Schur
+coefficients of Section~4 are precisely the Pl\"ucker coordinates
 \begin{equation}
-  \phi_j(\lambda) = \lambda^{j-1} \phi_1(\lambda)\;, \quad j = 2, 3, \dots, n\;.
+  c_\lambda=\det_{1\leq i,j\leq n}
+  \bigl(a_{i,\lambda_{n-j+1}+j-1}\bigr).
 \end{equation}
-By comparison with the results of~\cite{Kharchev:1991cy}, we expect
-that, at least in this case, the set of functions \( \{
-\phi_j(\lambda) \} \) provides coordinates on the Sato
-Grassmannian. In future work, we hope to present a more rigorous
-justification of this heuristic argument, as well as a clearer proof
-that this embedding is appropriate.
+Under the standard embedding of \(\operatorname{Gr}(n,L+n)\) into
+the Sato Grassmannian, the remaining Pl\"ucker coordinates vanish
+for \(\lambda\not\subseteq[n,L]\). The corresponding KP tau
+function in independent times is therefore the finite Schur sum
+of Section~4, whose Miwa specialization gives~(\ref{eq:slav-tau-function}), as in
+~\cite[eqs.~(7)--(9)]{Takasaki:2010qm}.
+}
 \end{remark}
 
 \begin{remark}[Large-n limit and thermodynamic interpretation]
-In this work, we have restricted ourselves to the analysis of finite
-\( n \). However, the limit \( n \to \infty \) is fundamental for a
-deeper understanding of the embedding of these solutions within the
-classical KP hierarchy framework. One advantage of the integral
-representation~(\ref{eq:tau-function-miwa}) and the Baker--Akhiezer
-function~(\ref{eq:ba-nindependent}) is that both retain an implicit
-dependence on \( n \), making them well-suited for studying this
-limit. The limit \( n \to \infty \) is expected to correspond to the
-thermodynamic limit of the spin chain, and therefore provides a
-natural setting for our problem.
+{\color{blue}
+As the preceding remark shows, the restriction
+\(\lambda\subseteq[n,L]\) on the Schur expansion is compatible
+with the full KP hierarchy already at finite \(n\) and \(L\).
+To interpret a large-\(n\) limit in a given spin chain, one must
+specify how the number of Bethe roots scales with the chain length
+and how the degree bound of Section~4 depends on these parameters.
 
-A key point in our analysis is that the tau functions defined by the
-Slavnov products correspond to restricted tau functions. This is
-clearly seen when we expand the tau function in terms of Schur
-polynomials, as done in the original references~\cite{Foda:2009zz,
-  Wheeler:2010vmq, Foda:2010, Takasaki:2010qm, Foda:2012wn,
-  Foda:2012wf}, and briefly reviewed in Section~4. In that context,
-the corresponding Young tableaux are confined to a box of size \([n,
-  L]\). To obtain a fully general tau function of the KP hierarchy, we
-must consider the limit \( n \to \infty \), \( L \to \infty \).
+The moment representation of Section~5.3 gives a constraint on
+any direct passage from~\eqref{eq:ba-fredholm} to a Fredholm
+determinant. Write \(\bm{\mathcal M}_n=\bm{\mathcal M}\) to make
+the matrix size explicit. At numerical values of the parameters
+for which the moments exist and \(\bm\tau\ne0\), the companion
+matrix \(C=-\bm{\mathcal M}_n\) satisfies
+\(C\bm e_j=\bm e_{j+1}\) for \(1\leq j<n\).
+Let \(P_{n-1}\) denote the orthogonal projection onto the first
+\(n-1\) coordinate directions in \(\mathbb C^n\). Since
+\((CP_{n-1})^*CP_{n-1}=P_{n-1}\), the trace norm satisfies
+\[
+  \|\bm{\mathcal M}_n\|_1
+  =\|C\|_1\geq\|CP_{n-1}\|_1=n-1.
+\]
+Thus extending these matrices by zero on the remaining coordinates
+of \(\ell^2\) cannot yield a trace-norm convergent sequence.
 
-In this limit, the tau function \( \bm{\tau}(\bm{t}) \) becomes a
-function of infinitely many time variables \( \bm{t} = (t_1, t_2,
-\dots) \) and defines a point in the Sato Grassmannian, thus
-corresponding to a full KP hierarchy. In terms of the Schur polynomial
-expansion, this means summing over Young tableaux with arbitrarily
-long hooks. Interestingly, the tau function itself appears to have a
-trivial expression in this limit (see, for
-example,~\cite{Babbitt1990}). 
-
-On the other hand, the analysis of the Baker--Akhiezer function in
-this limit is more subtle. In particular, we need to better understand
-the Fredholm determinant expression~(\ref{eq:ba-fredholm}). A central
-issue is to prove that the matrix appearing in this expression defines
-a trace-class operator and to characterize the structure of its
-kernel; it may also be necessary to further impose that \( n / L \to 0
-\). These considerations suggest that, in the thermodynamic limit, the
-Baker--Akhiezer function can indeed be represented as a Fredholm
-determinant. We are currently investigating this question and hope to
-report new results in the near future.
-
-One of the key advantages of this formulation is that it provides a
-more natural framework for taking the thermodynamic limit, as the
-dependence on \( n \) becomes implicit in all relevant expansions.
+This bound alone does not preclude convergence of the determinants.
+Indeed, writing \(c_j^{(n)}\) for the entries of the last column
+of \(C\), the polynomial used in the orthogonality relation gives
+\[
+  \det(I+\lambda^{-1}\bm{\mathcal M}_n)
+  =1-\sum_{r=1}^n c_{n+1-r}^{(n)}\lambda^{-r}.
+\]
+Coefficientwise convergence of the reduced Baker--Akhiezer function
+therefore amounts to convergence of \(c_{n+1-r}^{(n)}\) for each
+fixed \(r\geq1\). Whether a limiting function admits a Fredholm
+determinant representation remains open.
+}
 \end{remark}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1799,75 +1750,82 @@ dependence on \( n \) becomes implicit in all relevant expansions.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-In this work, we have discussed classical properties of the Slavnov
-products arising in quantum integrable models and their deep
-connection with the tau functions of the KP hierarchy. Our main
-findings can be summarized as follows. Using the general form of the
-Slavnov products, we argue that these objects can be firmly
-established as tau functions within the framework of the classical KP
-integrable hierarchy.
+{\color{blue}
+For the rational models considered here, the dependence of the
+normalized Slavnov product on the off-shell parameters is encoded
+in the alternant~\eqref{eq:slav-tau-function}. Fixing the Bethe
+roots \(\bm v\) fixes the functions \(\Omega_j\). In particular,
+the \(n+1\) products obtained by omitting one of the parameters
+\(u_\ell\) are evaluations of the same function on different sets
+of Miwa variables.
 
-We have also proved that these Slavnov products admit a basis
-expansion in terms of other tau functions, thereby establishing that
-we are dealing with a particularly distinguished object within this
-framework. Moreover, we have discussed a conjecture suggesting the
-existence of a multicomponent KP hierarchy underlying all of our
-results.
+Two consequences of this observation are worth emphasizing.
+First, expanding the determinant along a column gives
+\eqref{eq:slavnov-tauexp}. Each normalized minor is itself a tau
+function in the remaining Miwa variables and retains the full set
+of Bethe roots. Since the coefficients in this expansion depend on
+the spectral parameters, the identity alone does not establish a
+basis of Slavnov products. Second, when the \(\Omega_j\) are
+holomorphic near \(w\), the limit \(z_1,\ldots,z_n\to w\) gives
+a Wronskian divided by \(\prod_{j=1}^{n-1}j!\). This determines the
+restriction of the tau function to the curve \(t_p=nw^p/p\).
+In particular, differentiation along this curve varies the higher
+KP times as well as \(t_1\).
 
-The behavior of these functions near the Bethe roots of quantum
-integrable systems, as well as the homogeneous limit of the Slavnov
-product, has also been discussed. The latter aspect allows us to
-identify the tau function in this limit as a Wronskian-type solution
-of the KP hierarchy. Finally, to shed further light on the nature of
-these tau functions, we conclude our work with a brief analysis of the
-Baker--Akhiezer function. Our most important result in this context is
-the observation that the Baker--Akhiezer function, modulo a universal
-multiplicative factor, also admits a determinantal representation.
+In the polynomial case, linear independence of the \(\Omega_j\)
+and the degree bound of Section~4 give a point of
+\(\operatorname{Gr}(n,L+n)\). Its Pl\"ucker coordinates determine
+the finite Schur expansion in independent times. This leaves a
+model-dependent question. For a given spin chain, what restrictions
+do the Bethe equations impose on these coordinates beyond the
+Pl\"ucker relations?
 
-Evidently, there are many results that can be extended in this work,
-and several aspects that deserve further investigation. Let us list
-some of these problems, ranging from relatively straightforward
-applications to more substantial challenges.
+The moment representation gives a complementary description.
+Where \(\bm\tau\ne0\), the reduced Baker--Akhiezer function
+\(e^{-\xi(\bm t,\lambda)}\psi(\bm t,\bm v;\lambda)\) is a
+polynomial in \(\lambda^{-1}\) of degree at most \(n\), with
+constant term one. The contour orthogonality conditions of
+Section~5.3 determine its remaining coefficients uniquely, since
+the corresponding linear system has the invertible moment matrix
+\(\bm{\mathcal K}\). Thus the same moments that give the Slavnov
+determinant also determine the coefficients of the wave function.
 
-A simple problem to be discussed is the physical meaning of the
-solutions of the KP equation that can be constructed using the tau
-functions explored in this work. Perhaps one might consider both
-analytical and numerical approaches, since the calculation of the
-determinants becomes complicated even for relatively small values of
-\(N\).
+A thermodynamic interpretation requires a choice of spin chain
+and a sequence of Bethe states as the chain length grows.
+Section~5.4 gives a concrete question for such a sequence. Do the
+coefficients of each fixed power of \(\lambda^{-1}\) converge?
+The trace-norm bound obtained there rules out direct trace-norm
+convergence of the matrices in~\eqref{eq:ba-fredholm} under extension
+by zero. Whether the limiting wave function, if it exists, admits
+a Fredholm determinant representation remains open.
 
-Another important aspect of this work is to gain a deeper
-understanding of the Baker--Akhiezer functions associated with the
-Slavnov products. Here, we have only scratched the surface of these
-objects, and a complete description of their properties is still
-lacking. We are currently investigating the limit \( n \to \infty \),
-which corresponds to a proper Sato and Segal--Wilson tau
-function. This limit should coincide with the thermodynamic limit of
-the Slavnov product, and we hope that known results in the literature
-will help address some of the open questions.
-
-In particular, it is important to understand the significance of the
-Slavnov product from the perspective of the Baker--Akhiezer
-function. For instance, how does one properly describe the double
-limit \( L \to \infty \) and \( n \to \infty \), with \( n \) growing
-sufficiently slower than \( L \)? We believe that the matrix \(
-\mathcal{M} \) is a trace-class operator, which would allow the
-Baker--Akhiezer function to be expressed as a Fredholm determinant. We
-hope to report new results along this line of investigation soon.
-
-Finally, there is a more challenging problem to be addressed: the
-description of the elliptic case. While some determinantal formulas
-are known for the partially on-shell scalar product of Bethe
-states~\cite{Slavnov:2020xxj}, it is not yet clear whether these
-objects are also related to tau functions of integrable hierarchies.
-This characterization is another problem we are currently
-investigating, and we hope to have some results to report in the
-future.
-
-
+Finally, it would be interesting to examine the determinant
+formulas for scalar products in the eight-vertex
+model~\cite{Slavnov:2020xxj}. A first step would be to determine
+whether a suitable normalization allows the dependence on the
+off-shell parameters to be separated into columns as in
+\eqref{eq:slav-tau-function}.
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+{\color{blue}
+\subsubsection*{Use of artificial intelligence}
+
+I developed the original formulation of this work and its main
+results before using AI assistance. In revising the manuscript,
+I used OpenAI's ChatGPT (Codex) as a research assistant to discuss
+and check mathematical arguments, identify inconsistencies, and
+improve the English and presentation. These discussions contributed
+in particular to the revisions of Sections~3--5 concerning the
+expansion in minors, the interpretation of the homogeneous limit,
+the Grassmannian realization of the tau functions, and the analysis
+of the Baker--Akhiezer function.
+% After completing the independent review, uncomment the following sentence.
+% I have independently reviewed and verified the resulting modifications.
+I take full responsibility for the scientific content of this work.
+}
+
 \subsubsection*{Acknowledgments}
 
 I would like to express my sincere gratitude to the Department of
