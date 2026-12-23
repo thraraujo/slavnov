@@ -10,6 +10,11 @@
 \usepackage{tikz-cd}
 \usepackage[textwidth=20mm]{todonotes}
 
+% Dark green marks the verification pass. Earlier revisions remain red and blue.
+\definecolor{revisiongreen}{RGB}{0,108,65}
+
+\hypersetup{pdftitle={More on Algebraic Bethe Ansatz Scalar Products as KP Hierarchy Tau Functions},
+ pdfsubject={Mathematical physics},pdfkeywords={Bethe ansatz, KP hierarchy, Slavnov products}}
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -24,29 +29,24 @@
 Universidade Federal Fluminense,\\ 
 Instituto de Ciências Exatas, Departamento de Física\\
 Volta Redonda, RJ, Brazil}
+\email{thiaraujo@id.uff.br}
 
-\email{\texttt{\href{thiaraujo@id.uff.br}{thiaraujo@id.uff.br}}}
 
 \begin{abstract}
- Connections between classical and quantum integrable systems are
- analyzed from the viewpoint of partially off-shell scalar products of
- Bethe states, the \textcolor{blue}{so-called} Slavnov products. It is well known that,
- modulo \textcolor{blue}{model-dependent} aspects, the functional structure of Slavnov
- products generally takes the form of determinants. Building on recent
- results on the structure of rational and trigonometric models, we
- show that, provided certain conditions are satisfied, \textcolor{blue}{the normalized
- Slavnov products of the rational models considered here} can be
- interpreted as tau functions of the KP hierarchy.  In light of this, we begin by analyzing the
- classical features of these tau functions, particularly the types of
- classical solutions defined by the Slavnov products. We show that
- \textcolor{blue}{these normalized products} can be expanded in terms of other tau functions.  We
- also show that their homogeneous limit yields a \textcolor{blue}{Wronskian
- representation of a particular specialization of the KP tau function}, where the Wronskian is constructed from
- functions related to the eigenvalues of the transfer matrices.
- Finally, we compute the \textcolor{blue}{Baker--Akhiezer} functions associated with
- these tau functions and show that, apart from a universal
- multiplicative factor, they admit a closed determinantal
- representation.
+ We study partially on-shell scalar products of Bethe states in rational
+ models admitting the Belliard--Slavnov determinant representation.
+ \textcolor{blue}{For fixed on-shell roots, we show that the normalized
+ product is a Miwa specialization of a KP tau function when the row
+ functions are linearly independent and holomorphic on a disk about
+ the origin containing the off-shell parameters. We expand the product
+ in terms of tau functions associated with its minors. Coalescing the
+ off-shell parameters gives a Wronskian along a one-parameter curve
+ in the KP times. A second Wronskian, in the first independent KP time,
+ follows from a contour representation of the same Schur expansion.
+ We use its moments to obtain a finite determinant and orthogonality
+ conditions for the Baker--Akhiezer function. In polynomial realizations
+ the Bethe data specify derivative conditions at the origin for a
+ rational KP solution.}
 \end{abstract}
 
 \keywords{Integrability, field theories, lattice models, correlation functions, bethe ansatz}
@@ -142,14 +142,14 @@ products established by Belliard and Slavnov~\cite{Belliard:2019bfz}. We specify
 conventions needed below, emphasizing the analytic behavior at the Bethe roots that will enter our
 construction of KP tau functions.}
 
-Let us start with a set of arbitrary complex parameters \(\bm{u} = \{u_j\}_{j=1}^{n+1}\), and define
+Let us start with \(n+1\) pairwise distinct complex parameters \(\bm{u} = (u_j)_{j=1}^{n+1}\), and define
 \(n+1\) sets \(\bm{u}_j=\bm{u}\setminus \{u_j\}\). In the Algebraic Bethe Ansatz
 context~\cite{Korepin:1993kvr, Slavnov:2019aba}, we can now define \(n+1\) off-shell Bethe vectors
 \(\ket{\Psi(\bm{u}_j)}\), i.e., Bethe states where the algebraic Bethe equations are not imposed on
 the parameters \(\bm{u}_j\). Additionally, we must also consider a set of Bethe roots \(\bm{v} = \{
 v_k \}_{k=1}^n\), that is, parameters \(\bm{v}\) that satisfy the algebraic Bethe
 equations. \textcolor{red}{Moreover, let us define \(n\) sets \(\bm{v}_j = \bm{v}\setminus
-\{u_j\}\).} Finally, we define the on-shell Bethe vectors \(\ket{\Psi(\bm{v})}\).
+\{v_j\}\).} Finally, we define the on-shell Bethe vectors \(\ket{\Psi(\bm{v})}\).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -173,16 +173,16 @@ will be omitted, that is \(\bm{\zeta}_j\equiv \bm{\zeta}_j(\bm{u}_j,
 \bm{v})\).
 
 In this work we only consider integrable models where the action of
-the transfer matrix on a generic off-shell bethe states can be
+the transfer matrix on a generic off-shell Bethe state can be
 expanded as
 \begin{subequations}
 \begin{equation}
 \label{eq:scalar-exp}
   \mathcal{T}(u_j)\ket{\Psi(\bm{u}_j)}  = \sum_{k=1}^{n+1} L_{jk} \ket{\Psi(\bm{u}_k)} \; ,
 \end{equation}
-where \(L_{jk}\) are coefficients, and the off-diagonal elements \(L_{jk}\) with \(j\neq k\) contain
-the unwanted terms~\cite{Slavnov:2019aba}. \textcolor{red}{The coefficients \(L_{jk}\), \(k\neq j\),
-  multiply the unwanted terms. Writing \(L_{jj}=\Lambda(u_j;\bm u_j)\), where \(\Lambda\) denotes
+where the off-diagonal coefficients \(L_{jk}\), \(k\neq j\), multiply
+the unwanted terms~\cite{Slavnov:2019aba}. \textcolor{red}{
+  Writing \(L_{jj}=\Lambda(u_j;\bm u_j)\), where \(\Lambda\) denotes
   the eigenvalue formula evaluated at arbitrary Bethe parameters, the off-shell action takes the
   form}
 \begin{equation}
@@ -194,12 +194,7 @@ the unwanted terms~\cite{Slavnov:2019aba}. \textcolor{red}{The coefficients \(L_
 term proportional to \(|\Psi(\bm u_j)\rangle\). Its coefficient \(L_{jj}=\Lambda(u_j;\bm{u}_j)\)
 then becomes the transfer-matrix eigenvalue.}
 
-This class of models includes many of the most familiar spin chains
-with rational and trigonometric \(R\)-matrices -- including those
-models discussed in the introduction. One important class of models
-that does not fall into this classification is defined by
-elliptic \(R\)-matrices, although some of these models still have slavnov
-products with determinantal representations.
+We shall specify the off-shell action used here in Section~2.2.
 
 The following result was established by Belliard and Slavnov~\cite{Belliard:2019bfz}:
 
@@ -270,7 +265,7 @@ with \(\Lambda_j \equiv \Lambda(u_j; \bm{v})\), and
 This completes the proof of their proposition. 
 \qed
 
-There are two important consequences for us now. First of all, \textcolor{red}{Assuming
+\textcolor{red}{Assuming
 \(\operatorname{rank}(\bm M)=n\), the kernel is one-dimensional and is spanned by any nonzero
 column of \(\operatorname{adj}(\bm M)\), whose entries are signed cofactors.}
 
@@ -281,14 +276,9 @@ and Wheeler~\cite{Foda:2009zz,Wheeler:2010vmq}, we extract the prefactor in the 
 representation and investigate the KP tau-function structure of the resulting normalized scalar
 products.}
 
-Evidently, being a determinant is not enough to guarantee that the
-Slavnov product is a tau function.  In order to establish this
-result, we need to specify the models. Following the original
-work~\cite{Belliard:2019bfz}, we will restrict the current analysis to rational models
--- we will see that the calculations are overwhelming even in this
-simple case. The generalization to open boundary conditions and for
-trigonometric models is straightforward, see~\cite{Slavnov:2019aba} for more
-details.
+To identify the KP structure we need the dependence of the determinant
+entries on the off-shell parameters. We restrict ourselves to the rational
+case of~\cite{Belliard:2019bfz}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Rational models}
@@ -318,12 +308,6 @@ Now, it is easy to see that each Bethe root \( v_i \in \bm{v}\) is a pole of
   \(\mathcal{T}(z)\) is holomorphic in a neighborhood of each root in \(\bm{v}\). The corresponding
   eigenvalue \(\Lambda(z;\bm v)\) is therefore holomorphic at the Bethe roots.}
 
-With these conditions, let \(\Gamma\) be a positively oriented simple closed contour enclosing
-all Bethe roots, with none on the contour. The residue theorem gives
-\begin{equation}
-  \frac{1}{2 \pi i}\oint_{\Gamma} \mathrm{d}z g(z; \bm{v}) = {\color{red} c}\sum_{j=1}^n
-  \prod_{v_i \in \bm{v}\setminus \{v_j\}} g(\textcolor{red}{v_j}, v_i)\; .
-\end{equation}
 
 \textcolor{red}{Since the roots are pairwise distinct and \(\Lambda(z;\bm{v})\) is holomorphic
 near each Bethe root, the representation \(\Lambda(z;\bm{v})=g(z,\bm{v})\mathcal Y(z;\bm{v})\) implies
@@ -332,7 +316,9 @@ near each Bethe root, the representation \(\Lambda(z;\bm{v})=g(z,\bm{v})\mathcal
 \end{equation}
 Thus the apparent poles of the eigenvalue at the Bethe roots are removable.}
 
-Generically, we write the \(\mathcal{Y}\)-functions as 
+Since \(\mathcal Y\) is affine in each root, its monomials in the roots
+are square-free. Symmetry assigns the same coefficient to all monomials
+of a given degree. Thus
 \begin{equation}
 \label{eq:yfunc-exp}
   \mathcal{Y}(z; \bm{v}) = \sum_{p=0}^n \alpha_p(z) \sigma_p^{(n)}(\bm{v})\; , 
@@ -344,13 +330,25 @@ functions \(\alpha_p(z)\), and consequently the \(\mathcal{Y}\)-function, are
 in~\cite{Belliard:2019bfz} \textcolor{red}{gives an example of a polynomial realization satisfying
   this regularity assumption.}
 
-Furthermore, the coefficients \(L_{jk}\) are given by
+{\color{blue}
+We use the off-shell action of~\cite[Eq.~(3.8)]{Belliard:2019bfz}.
+For \(k\ne j\) the coefficient can be written as
+\[
+ L_{jk}=\frac{g(u_k,u_j)}{c}\operatorname{Res}_{z=u_k}\Lambda(z;\bm u_j).
+\]
+Here we evaluate the eigenvalue formula off shell, assuming the
+\(\alpha_p\) regular at the chosen parameters. Only the factor
+\(g(z,u_k)\) has a pole, so the residue equals
+\(c\,g(u_k,\bm u_j\setminus\{u_k\})\mathcal Y(u_k;\bm u_j)\).
+Including the diagonal term \(L_{jj}=\Lambda(u_j;\bm u_j)\), we obtain
+}
 \begin{equation}
   L_{jk} = g(u_k, \bm{u}_k) \mathcal{Y}(u_k; \bm{u}_j)\; ,
 \end{equation}
-and from this expression one can calculate the matrix \(\bm{M}\).
+which is a property of this class of models. It does not follow from
+regularity of the on-shell eigenvalue alone.
 
-It has also been shown~\cite{Belliard:2019bfz} that for \(\det(\bm{M})
+By Proposition~3.1 of~\cite{Belliard:2019bfz}, for \(\det(\bm{M})
 = 0\) and \(\mathrm{rank}(\bm{M}) = n\), the Slavnov products are
 given by
 \begin{equation}
@@ -378,9 +376,11 @@ We now define the \(n\times (n+1)\) matrix \(\bm{\Omega}\) by specifying its com
    \begin{equation}
    \left.\mathcal{Y}(u_k;\{u_k,\bm{v}_j\})\right|_{u_k=v_j} =\mathcal{Y}(v_j;\bm{v})=0.
    \end{equation}
-Thus each matrix entry extends holomorphically to \(u_k=v_j\).}
+The continued value at \(u_k=v_j\) is
+\(c\,\left.\frac{d}{dz}\mathcal Y(z;\{z,\bm v_j\})\right|_{z=v_j}\).
+Both occurrences of \(z\) enter this derivative.}
 
-The matrices \(\hat{\Omega}_\ell\) are minors of
+The quantities \(\hat{\Omega}_\ell\) are minors of
 \(\bm{\Omega}\) with the \(\ell\)-th column excluded, in other words,
 \begin{equation}
  \hat{\Omega}_\ell = \det_{k\neq \ell} \Omega_{jk}\; . 
@@ -404,27 +404,11 @@ us most.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Given the expression~(\ref{eq:slavnov-tau}), our goal now is to show
-that these functions satisfy the Hirota bilinear equations, which
-essentially means that they are tau functions of the KP
-hierarchy. Similar calculations have been carried out in the past,
-particularly in the original works of Foda and
-collaborators~\cite{Foda:2009zz, Wheeler:2010vmq, Foda:2010,
-  Takasaki:2010qm, Foda:2012wn, Foda:2012wf}.  Their strategy involved
-expressing the objects in terms of fermionic bilinears and
-demonstrating that they can be written as sums over Schur polynomials,
-with coefficients satisfying the Plücker relations.
-
-In this section, we adopt a simpler approach. We
-rewrite~(\ref{eq:slavnov-tau}) as an alternant determinant and invoke
-the results of~\cite{Segal:1985aga, Kharchev:1991cy} which guarantee
-that such expressions, in general, satisfy the Hirota bilinear
-equations. In essence, by rewriting the Belliard--Slavnov formula for
-the Slavnov product \(\bm{\tau}^{(\ell)}(\bm{u}_\ell; \bm{v})\) as an
-alternant determinant, we make manifest that it defines a tau function
-of the KP hierarchy.  We conclude this section with a proof that the
-KP tau functions discussed above can be expressed in terms of other
-tau functions of the KP hierarchy.
+Fix the on-shell roots \(\bm v\). We first isolate the dependence of
+each column of~\eqref{eq:slavnov-tau} on a single off-shell parameter.
+We then use the Schur expansion of an alternant to construct a KP tau
+function whose Miwa specialization gives the normalized product.
+Finally, we apply the same construction to its minors.
 
 In order to proceed, let us simplify the notation and organize the
 results described above. First of all, let us use the
@@ -449,10 +433,9 @@ Moreover, the expansion of the
 \begin{equation}
   \mathcal{Y}(z; \{z,\bm{v}_j\}) = \sum_{p=0}^n \alpha_p(z) \sigma_p^{(n)}(\{z,\bm{v}_j\})\; . 
 \end{equation}
-Using that the elementary symmetric polynomials satisfies the
-relations
+Using the elementary symmetric polynomial identity
 \begin{equation}
-  \sigma_p^{(n)}(\{z,\bm{v}_j\}) = \sigma_p^{(n-1)}(\bm{v}_j) + z \sigma_{p-1}^{(n-1)}(\bm{v}_j) \; . 
+  \sigma_p^{(n)}(\{z,\bm{v}_j\}) = \sigma_p^{(n-1)}(\bm{v}_j) + z \sigma_{p-1}^{(n-1)}(\bm{v}_j) \; ,
 \end{equation}
 we write
 \begin{equation}
@@ -462,8 +445,8 @@ we write
   \left(\sigma_p^{(n-1)}(\bm{v}_j) + z \sigma_{p-1}^{(n-1)}(\bm{v}_j) \right) \; .
 \end{equation}
 The elementary symmetric polynomials also satisfy
-\(\sigma_n^{(n-1)}(\bm{v}_j)=0\) and \(\sigma_{-1}^{(n)}(\bm{v}_j)=
-0\), and it yields
+\(\sigma_n^{(n-1)}(\bm{v}_j)=0\) and \(\sigma_{-1}^{(n-1)}(\bm{v}_j)=
+0\), giving
 \begin{equation}
   \label{eq:y-functions}
   \mathcal{Y}_j(z)  = 
@@ -545,31 +528,59 @@ Consequently, we write the normalized Slavnov products as
 \begin{split}
 \label{eq:slav-tau-function}
   \bm{\tau}^{(\ell)}(\bm{z}^{(\ell)}, \bm{v})
-  & = \frac{1}{\Delta(\bm{z^{(\ell)}})} \det[\Omega_j(z^{(\ell)}_k) ]_{j,k=1}^n \\
+  & = \frac{1}{\Delta(\bm{z}^{(\ell)})} \det[\Omega_j(z^{(\ell)}_k) ]_{j,k=1}^n \\
   & = \frac{1}{\Delta(\bm{z}^{(\ell)})} \det\left[\frac{\mathcal{Y}_j(z^{(\ell)}_k)}{z^{(\ell)}_k - v_j} \right]_{j,k=1}^n
   \; \quad \ell = 1, \dots, n+1 \; .
 \end{split}
 \end{equation}
 
-All the normalized Slavnov products~(\ref{eq:slav-tau-function}) take
-the form of \emph{alternant determinants} of the functions
-\(\{\Omega_j\}_{j=1}^n\) divided by Vandermonde determinants.  This
-result establishes that the normalized Slavnov
-products~(\ref{eq:slav-tau-function}) are tau functions of the KP
-hierarchy.  Indeed, it is well documented that, given a set of generic
-functions \(\{\phi_j\}_{j=1}^n\), expressions of the type
-\begin{equation}
-\tau(\bm{w}) =
-\frac{\det_{i,j} \phi_i(w_j)}{\Delta(\bm{w})}\; ,
-\end{equation}
-where \(\{w_j\}_{j=1}^n\) are complex parameters, satisfy the Hirota
-bilinear equation. Consequently, they are tau functions of the KP
-hierarchy.  This proposition has been extensively discussed in the
-literature, for example~\cite{Segal:1985aga, Kharchev:1991cy,
-  Araujo:2021ghu} and references therein.
+{\color{blue}
+We now specify the hypotheses for the KP interpretation of
+\eqref{eq:slav-tau-function}. Suppose that the \(\Omega_i\) are linearly
+independent and holomorphic on a disk \(|z|<R\) containing the off-shell
+parameters. Regularity at the Bethe roots alone does not imply this
+assumption.
 
-Let us finish this section with a proof that the KP tau functions above can be expressed in terms of
-other tau functions of the KP hierarchy.
+{\color{revisiongreen}
+For linear independence it suffices that \(\operatorname{rank}(\bm M)=n\)
+for one generic choice of \(u_1,\ldots,u_{n+1}\) in the disk.
+Indeed, the invertible row transformation in~\cite[Eqs.~(3.19)--(3.22)]{Belliard:2019bfz}
+gives one zero row and, up to nonzero row and column factors, the
+matrix \([\Omega_j(u_k)]\) of~\eqref{eq:omega-matrix-def}. Its \(n\)
+rows are then independent, so no nontrivial linear relation among
+the \(\Omega_j\) can hold throughout the disk.}
+
+Write \(\Omega_i(z)=\sum_{m\geq0}a_{im}z^m\).
+Suppressing \(\ell\), set \(t_p=\sum_k z_k^p/p\).
+
+We use the Schur--Pl\"ucker construction of~\cite[Sec.~2.2,
+Eqs.~(7)--(9)]{Takasaki:2010qm}. With our increasing order of exponents,
+Cauchy--Binet gives
+\begin{equation}
+ \label{eq:general-tau}
+ \frac{\det[\Omega_i(z_j)]}{\Delta(\bm z)}
+ =\sum_{\ell(\lambda)\le n}c_\lambda s_\lambda(\bm z),
+ \qquad c_\lambda=\det_{i,j}[a_{i,\lambda_{n-j+1}+j-1}].
+\end{equation}
+Indeed, choosing \(m_1<\cdots<m_n\) gives the alternant
+\(\det[z_j^{m_i}]\), with \(m_i=\lambda_{n-i+1}+i-1\). Relative to the decreasing order
+in~\cite{Takasaki:2010qm}, reversing the columns of the coefficient
+minor compensates for reversing the Vandermonde convention.
+For distinct \(z_j\) the expansion converges absolutely inside the disk
+by absolute convergence of the Taylor series. The coefficients are the
+maximal minors of a rank \(n\) matrix and hence satisfy the Pl\"ucker
+relations. Setting the coefficients for longer partitions to zero gives
+the KP tau function
+\[
+ \bm\tau(\bm t,\bm v)=\sum_{\ell(\lambda)\le n}c_\lambda s_\lambda(\bm t).
+\]
+Here the times are independent formal variables of weights
+\(\deg t_p=p\), so each weight involves finitely many partitions.
+We use this extension throughout. Its restriction to \(n\) Miwa variables
+alone cannot detect terms with \(\ell(\lambda)>n\).
+}
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Check if it is worth keeping
 %\subsection{Conjecture: Multicomponent tau functions}
@@ -605,14 +616,10 @@ other tau functions of the KP hierarchy.
 %\end{conjecture}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Tau functions expansion of the Slavnov product}
+\subsection{Expansion of the Slavnov product in minors}
 
-Let us now fix a component \(\ell\) and omit this index in
-equation~(\ref{eq:slav-tau-function}). We also assume that the Bethe
-roots are non-degenerate; that is, for \(j \neq k\), we necessarily
-have \(v_j \neq v_k\).
-
-Fix a particular coefficient of \(\bm{z}\), say \(z_l\), and consider a Laplace
+Fix \(\ell\) and omit it from the notation. Choose a variable \(z_l\)
+and consider a Laplace
 expansion of~(\ref{eq:slav-tau-function}) along the \(l\)-th column. That is
 \begin{equation}
 \label{eq:minor-expansion}
@@ -646,7 +653,7 @@ Inserting this decomposition into~(\ref{eq:minor-expansion}), we find
 \begin{equation}
 \label{eq:minor-expansion-2}
   \bm{\tau}(\bm{z}, \bm{v})
-   = \frac{1}{\Xi_l(z_l, \bm{z}_l)} \sum_{j=1}^n (-1)^{j + l} \frac{\mathcal{Y}_j(z_l)}{z_l - v_j} 
+   = \frac{1}{\Xi_l(z_l, \bm{z}_l)} \sum_{j=1}^n (-1)^{j + l} \Omega_j(z_l)
 \left(\frac{1}{\Delta(\bm{z}_l)} \det[\hat{\Omega}_{j, l}]\right)\; .
 \end{equation}
 
@@ -663,146 +670,104 @@ expansion~(\ref{eq:minor-expansion-2}); that is
   \label{eq:slavnov-tauexp}
 \begin{split}
   \bm{\tau}(\bm{z}, \bm{v})
-  & = \frac{1}{\Xi_l(z_l, \bm{z}_l)} \sum_{j=1}^n (-1)^{j + l} \frac{\mathcal{Y}_j(z_l)}{z_l - v_j} 
-    \left(\frac{1}{\Delta(\bm{z}_l)} \det[\hat{\bm{\Omega}}_{(j) r}(\bm{z}_{(l) s}) ]_{r, s=1}^{n-1}\right)\\ 
-  & = \frac{1}{\Xi_l(z_l, \bm{z}_l)} \sum_{j=1}^n (-1)^{j + l} \frac{\mathcal{Y}_j(z_l)}{z_l - v_j} 
+  & = \frac{1}{\Xi_l(z_l, \bm{z}_l)} \sum_{j=1}^n (-1)^{j + l} \Omega_j(z_l)
+    \left(\frac{1}{\Delta(\bm{z}_l)} \det[\hat{\bm{\Omega}}_{(j) r}((\bm{z}_l)_s)]_{r, s=1}^{n-1}\right)\\
+  & = \frac{1}{\Xi_l(z_l, \bm{z}_l)} \sum_{j=1}^n (-1)^{j + l} \Omega_j(z_l)
     \tilde{\bm{\tau}}_j(\bm{z}_l, \bm{v})\; ,
 \end{split}
 \end{equation}
 where \(\hat{\bm{\Omega}}_{(j)r}\) is the \(r\)-th component of
-\(\hat{\bm{\Omega}}_{(j)}\) and \(\hat{z}_{(l)s}\) is the \(s\)-th
-component of \(\bm{z}_{(l)}\). Moreover, in the second line we have
+\(\hat{\bm{\Omega}}_{(j)}\) and \((\bm{z}_l)_s\) is the \(s\)-th
+component of \(\bm{z}_l\). Moreover, in the second line we have
 defined the object
 \begin{equation}
   \label{eq:basis-tau}
     \tilde{\bm{\tau}}_j(\bm{z}_l, \bm{v}) = 
-\frac{1}{\Delta(\bm{z}_l)} \det[\hat{\bm{\Omega}}_{(j)}(\bm{z}_{(l)})]\; .
+\frac{1}{\Delta(\bm{z}_l)} \det[\hat{\bm{\Omega}}_{(j)r}((\bm{z}_l)_s)]_{r,s=1}^{n-1}\; .
 \end{equation}
 
 \textcolor{red}{Each function \(\tilde{\bm{\tau}}_j(\bm{z}_l,\bm{v})\) is itself an alternant
   determinant divided by a Vandermonde and hence has the same KP interpretation as above. Thus,
   equation~(\ref{eq:slavnov-tauexp}) expresses the normalized Slavnov product in terms of tau
   functions constructed from \((n-1)\times(n-1)\) minors. These functions are independent of the
-  omitted variable \(z_l\).} This is the main result in this paper.
+  omitted variable \(z_l\).} The retained row functions are linearly
+independent as a subset of the original family. For \(n=1\) the empty
+minor and its Vandermonde are both one.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Wronskian-type KP tau functions}
+\section{Confluent limit and Wronskian specialization}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-In the previous section, we mentioned that given a set of generic functions \(\{\phi_j\}_{j=1}^n\),
-it has been shown that functions of the form
+{\color{blue}
+We now let all off-shell parameters approach a common point \(w\).
+This choice keeps the on-shell state and the functions \(\Omega_j\)
+fixed and singles out a one-parameter curve in the KP times.
+We call this the homogeneous limit of the off-shell parameters.
+
+The confluence of a determinant divided by a Vandermonde is familiar
+from the six-vertex model~\cite{Izergin:1991rs}. In the twisted XXZ
+chain, Qiao et al.~\cite[Eqs.~(8.10)--(8.11)]{Qiao2019} obtain a
+derivative determinant by coalescing the lattice inhomogeneities.
+In the XXX separation of variables (SoV) approach, Kitanine et
+al.~\cite[Theorems~3.2--3.3]{Kitanine2016SoV} give scalar-product
+representations regular in that lattice limit. Varying the lattice
+inhomogeneities can also change the row functions and the Bethe roots.
+To apply Section~3 to an SoV determinant one would need to identify
+variables entering separate columns after normalization, and check
+regularity and rank for the resulting functions, including in the
+lattice limit if relevant. A derivative determinant alone does not
+establish the KP property.
+
+Assume that all \(\Omega_i\) are holomorphic near \(w\), with removable
+singularities filled in. Put \(x_j=z_j-w\). Taylor expansion of the
+complete entries and Cauchy--Binet give
+\[
+ \det[\Omega_i(w+x_j)]
+ =\sum_{0\le m_1<\cdots<m_n}
+ \det_{i,k}\left[\frac{\Omega_i^{(m_k)}(w)}{m_k!}\right]
+ \det_{k,j}[x_j^{m_k}].
+\]
+The numerator is alternating and holomorphic, so it is divisible
+locally by each \(x_b-x_a\) and hence by their product
+\(\Delta(\bm x)=\Delta(\bm z)\). Its homogeneous part of degree
+\(n(n-1)/2\) comes solely from \(m_k=k-1\). All higher degrees give
+terms vanishing at the origin after division. Thus the joint limit
+is independent of the path and equals
 \begin{equation}
-\label{eq:general-tau}
-\bm{\tau}(\bm{w}) = \frac{\det_{i,j} \phi_i(w_j)}{\Delta(\bm{w})}\;,
+ \bm\tau_h(w,\bm v)=\lim_{\bm z\to(w,\ldots,w)}\bm\tau(\bm z,\bm v)
+ =\det_{i,k}\left[\frac{\Omega_i^{(k-1)}(w)}{(k-1)!}\right].
 \end{equation}
-are tau functions of the KP hierarchy. This proposition has been extensively discussed in the
-literature, see for example~\cite{Segal:1985aga, Kharchev:1991cy, Araujo:2021ghu} and references
-therein. In~\cite{Segal:1985aga, Kharchev:1991cy, Alexandrov:2014cwa}, the authors explored families
-of functions \(\{ \phi_i \}_{i=1}^n\) that parametrize points in a Grassmannian space.
-
-These functions also play an important role in the definition of the Baker--Akhiezer
-functions. However, the asymptotic behavior of the functions \(\Omega_j\), which are central to our
-discussion, suggests that they do not belong to the class considered in the references
-above. Therefore, the main goal in the remainder of this work is to identify general aspects of the
-classical tau functions associated with the Slavnov products.
-
-\textcolor{red}{In this section, we derive a Wronskian representation of the confluent
-  specialization of these tau functions,} see~\cite{Kodama2018}. It is interesting to contrast this
-result with the solitonic solutions of the hierarchy, which can also be expressed in terms of
-Wronskians. \textcolor{red}{To describe this specialization in terms of the KP times, we introduce Miwa coordinates
-below.}
-
-In the previous section, we discussed the limit in which the parameters \(\bm{z}\) approach the
-Bethe roots \(\bm{v}\).  We now consider a different limit, where all variables in the set
-\(\bm{z}\) tend to a single variable -- that is, \(z_k\to z_1\) for \(k=2,\dots, n\). The analysis
-follows the ideas of~\cite{Izergin:1991rs}. \textcolor{red}{Here we refer to this limit as the
-\emph{homogeneous limit}, that is the coalescence of the off-shell spectral variables, rather than
-to a limit of the lattice inhomogeneities.}
-
-We assume that the complete functions \(\Omega_j\), including their holomorphic continuations at
-removable singularities, are holomorphic near the common limiting point \(w\equiv z_1\). Let us first consider
-the case \(z_2 \to z_1\). We perform a series expansion around \(z_1\), in which the second column
-of~(\ref{eq:slav-tau-function}) becomes
-\begin{subequations}
-\begin{equation}
-  \bm{\tau}(\bm{z}, \bm{v}) = \frac{1}{\Delta(\bm{z})}
-  \det
-  \begin{pmatrix}
-    \Omega_1(z_1)  & \Omega_1(z_1) + (z_2 - z_1) \Omega^{(1)}_1(z_1) + \mathcal{O}(\delta^2) &
-    \Omega_1(z_3) & \dots & \Omega_1(z_n)\\
-    \Omega_2(z_1)  & \Omega_2(z_1) + (z_2 - z_1) \Omega^{(1)}_2(z_1) + \mathcal{O}(\delta^2) &
-    \Omega_2(z_3) & \dots & \Omega_2(z_n)\\
-    &  \vdots & & \\
-    \Omega_n(z_1)  & \Omega_n(z_1) + (z_2 - z_1) \Omega^{(1)}_n(z_1) + \mathcal{O}(\delta^2) &
-    \Omega_n(z_3) & \dots & \Omega_n(z_n)
-  \end{pmatrix}\; ,
-\end{equation}
-where we have written \(z_2 - z_1 = \delta \to 0\). Moreover, let us
-denote by \(\Omega^{(n)}(z)\) the \(n\)-th derivative of
-\(\Omega(z)\) with respect its argument.
-
-One can immediately see that the second column is equal to the first
-column plus terms proportional to the factor
-\(\delta = z_2 - z_1\). Using elementary column operations, we find
-\begin{equation}
-  \bm{\tau}_h(\bm{z}, \bm{v}) = \lim_{z_2 \to z_1}\frac{(z_2 - z_1)}{\Delta(\bm{z})}
-  \det
-  \begin{pmatrix}
-    \Omega_1(z_1)  & \Omega^{(1)}_1(z_1) & \Omega_1(z_3) & \dots & \Omega_1(z_n)\\
-    \Omega_2(z_1)  & \Omega^{(1)}_2(z_1) & \Omega_2(z_3) & \dots & \Omega_2(z_n)\\
-    &  \vdots & & \\
-    \Omega_n(z_1)  & \Omega^{(1)}_n(z_1) & \Omega_n(z_3) & \dots & \Omega_n(z_n)
-  \end{pmatrix}\; .
-\end{equation}
-After taking \(z_2 \to z_1\), we expand the third column around \(z_1\). Subtracting its
-contributions proportional to the first two columns leaves \((z_3-z_1)^2\Omega_j^{(2)}(z_1)/2\) at
-leading order. Thus
-\begin{equation}
-  \bm{\tau}_h(\bm{z}, \bm{v}) = \lim_{z_2, z_3 \to z_1}\frac{(z_2 - z_1)(z_3 - z_1)(z_3 - z_2)}{\Delta(\bm{z})}
-  \det
-  \begin{pmatrix}
-    \Omega_1(z_1)  & \Omega^{(1)}_1(z_1) & \frac{1}{2}\Omega^{(2)}_1(z_1) & \dots & \Omega_1(z_n)\\
-    \Omega_2(z_1)  & \Omega^{(1)}_2(z_1) & \frac{1}{2}\Omega^{(2)}_2(z_1) & \dots & \Omega_2(z_n)\\ &  \vdots & & \\
-    \Omega_n(z_1)  & \Omega^{(1)}_n(z_1) & \frac{1}{2}\Omega^{(2)}_n(z_1) & \dots & \Omega_n(z_n)
-  \end{pmatrix}\; .
-\end{equation}
-
-By applying this procedure iteratively to each column, we find that the multiplicative factors
-cancel the Vandermonde determinant, and the homogeneous limit becomes
-\begin{equation}
-  \bm{\tau}_h(z_1, \bm{v}) =
-  \det
-  \begin{pmatrix}
-    \Omega_1(z_1)  & \Omega^{(1)}_1(z_1) & \frac{1}{2}\Omega^{(2)}_1(z_1) & \dots & \frac{1}{(n-1)!}\Omega^{(n-1)}_1(z_1)\\
-    \Omega_2(z_1)  & \Omega^{(1)}_2(z_1) & \frac{1}{2}\Omega^{(2)}_2(z_1) & \dots & \frac{1}{(n-1)!}\Omega^{(n-1)}_2(z_1)\\ &  \vdots & & \\
-    \Omega_n(z_1)  & \Omega^{(1)}_n(z_1) & \frac{1}{2}\Omega^{(2)}_n(z_1) & \dots & \frac{1}{(n-1)!}\Omega^{(n-1)}_n(z_1)
-  \end{pmatrix}\; .
-\end{equation}
-Finally, we write \(z_1 \equiv w\) so that
+}
+In terms of the ordinary Wronskian this reads
 \begin{equation}
   \bm{\tau}_h(w, \bm{v}) =\frac{1}{\prod_{j=1}^{n-1} j!}
   \mathcal{W}[\Omega_1, \Omega_2, \dots, \Omega_n](w)
   \; .
 \end{equation}
-\end{subequations}
-Observe that the homogeneous limit can be readily constructed from the Algebraic Bethe Ansatz, since
-it depends only on the transfer matrix eigenvalues. \textcolor{red}{Nonvanishing of this Wronskian requires linear
-independence of the functions \(\Omega_j\), which must be checked separately for the realization under
-consideration.}
+{\color{blue}
+The required data include the dependence of the eigenvalue formula
+on the Bethe parameters. Indeed, before setting \(c=1\),
+\(\Omega_j(z)=c\,\partial_{v_j}\Lambda(z;\bm v)/g(z,\bm v)\)
+by~\cite[Eqs.~(3.10)--(3.12)]{Belliard:2019bfz}, where the derivative
+is taken before imposing the Bethe equations. The value of the
+eigenvalue at fixed roots alone does not specify these derivatives.
+Even for independent functions the Wronskian can vanish at individual
+points.
+}
 
-In order to better capture the meaning of these Wronskian tau functions, we can introduce
+Recall the Miwa coordinates
 \begin{equation}
   \label{eq:miwa-coord}
   \bm{t} = (t_1, t_2, t_3, \dots) \; , \qquad 
   t_p = \frac{1}{p}\sum_{j=1}^n z_j^p\; ,
 \end{equation}
-the so-called Miwa coordinates, which will be discussed in more detail in Section~5.
+introduced in Section~3.
 \textcolor{red}{On the curve
 \begin{equation}
-  t_p = \frac{n}{p} w^p\;. 
+  t_p = \frac{n}{p} w^p\;,
 \end{equation}
 this specialization can be parametrized by \(t_1 = n w\) as follows
 \begin{equation}
@@ -811,6 +776,13 @@ this specialization can be parametrized by \(t_1 = n w\) as follows
 \end{equation}
 Here the Wronskian derivatives are taken with respect to \(w\), before evaluation at
 \(w=t_1/n\). Varying \(t_1\) along this curve also varies the higher KP times.}
+
+{\color{revisiongreen}
+The limit requires only local holomorphy at \(w\). For \(|w|<R\),
+divisibility extends~\eqref{eq:general-tau} across the diagonals,
+so setting \(z_j=w\) and grouping by \(|\lambda|\) gives the Taylor
+series of \(\bm\tau_h\). Beyond its disk of convergence one needs
+analytic continuation.}
 
 \textcolor{red}{Alternatively, in polynomial realizations, we can express the tau
 function in terms of Schur polynomials, following the techniques
@@ -1069,28 +1041,14 @@ assumption stated above.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Baker-Akhiezer function}
+\section{Baker--Akhiezer function}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-In Section 4, we began investigating certain features of the Slavnov
-products from the perspective of the KP hierarchy. In particular, we
-examined the behavior of these tau functions when all parameters
-condense to a single value. Using known techniques, we found that the
-resulting tau functions are of Wronskian type, and we also observed
-that, when expressed in terms of Schur polynomials, this limit admits
-a combinatorial interpretation.
-
-In this section we want to continue with this investigation, but now
-without taking any particular limit for the parameters. Here we
-address some properties of the Baker-Akhiezer functions associated
-with the tau functions derived above. While many aspects of these
-functions deserve thorough examination, here we focus on their most
-essential properties.  This section presents two main findings: first,
-we derive explicit expressions for the Baker--Akhiezer function;
-second, based on its mathematical structure, we argue that it defines
-a soliton-like solution, in the sense described
-in~\cite{Zabrodin2018}.
+We now return to independent off-shell parameters. A contour
+representation of the alternant will allow us to calculate the
+Baker--Akhiezer function both on the Miwa locus and in independent
+times, and to derive the linear conditions that determine it.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Integral representation of the tau functions}
@@ -1113,16 +1071,13 @@ Therefore
     & =  \prod_{j=1}^n \frac{1}{1 -  z_j \lambda} \; .
   \end{split}
 \end{equation}
-It is easy to see that these functions have simple poles at \( \lambda = z_j^{-1}\).
+The series calculation holds for \(|z_j\lambda|<1\) for all \(j\).
+The product gives its meromorphic continuation, with simple poles at
+the reciprocals of distinct nonzero parameters.
 
-It was first established in~\cite{ZinnJustin:2002cr,
-  ZinnJustin:2002pk} that tau functions of the alternant
-form~(\ref{eq:general-tau}) admit an integral representation; see
-also~\cite{Zinnjustin2009, Araujo:2021ghu} for further discussion. Let
-us now use these results to express~(\ref{eq:slav-tau-function}) in
-integral form. For pedagogical purposes -- and to clarify several
-differences in our conventions -- we provide a complete proof of this
-result below.
+For related integral representations see~\cite{ZinnJustin:2002cr,
+ZinnJustin:2002pk,Zinnjustin2009,Araujo:2021ghu}. We give the
+calculation to fix the contour and normalization.
 
 \begin{proposition}
 \label{prop:integral-rep}
@@ -1132,14 +1087,14 @@ admit the following integral representation
 \begin{equation}
   \label{eq:tau-function-miwa}
   \bm{\tau}(\bm{t}, \bm{v}) =
-    \det_{j,k}\left(
+    \det_{k,j}\left(
     \oint_{\gamma_k} \frac{d w}{2\pi i} e^{\xi(\bm{t}, w^{-1})} \frac{w^{-j}\mathcal{Y}_k(w)}{w - v_k} \right)\; ,
 \end{equation}
 where 
 \begin{equation}
 t_p=\frac{1}{p}\sum_{j=1}^{n}z_j^p,\quad
   \xi(\bm{t}, w^{-1}) = \sum_{p=1}^\infty t_p w^{-p} \quad \Leftrightarrow \quad
-  \exp\xi(\bm{z}, w^{-1}) = w^n \prod_{j=1}^n (w - z_j)^{-1} \; . 
+  \exp\xi(\bm{t}, w^{-1}) = w^n \prod_{j=1}^n (w - z_j)^{-1} \; .
 \end{equation}
 \textcolor{red}{Here, the exponential is understood through its meromorphic continuation given by
   the rational expression above.  Moreover, the \(z_j\) are assumed to be pairwise distinct. For
@@ -1158,7 +1113,7 @@ integral~(\ref{eq:tau-function-miwa}) becomes
 \begin{equation}
   \label{eq:tau-function}
   \bm{\tau}(\bm{z}, \bm{v}) =
-    \det_{j,k}\left(
+    \det_{k,j}\left(
     \oint_{\gamma_k} \frac{d w}{2\pi i}
     \prod_{l=1}^n \frac{1}{w - z_l} \frac{w^{n-j}\mathcal{Y}_k(w)}{w - v_k} \right) \; . 
 \end{equation}
@@ -1173,14 +1128,14 @@ We use this same index convention for
 \begin{equation}
 \label{eq:k-matrix}
     \mathcal{K}_{kj} = 
-\oint_{\gamma_k} \frac{d w}{2\pi i} e^{\xi(\bm{z}, w^{-1})} \frac{w^{-j}\mathcal{Y}_k(w)}{w - v_k}\; .
+\oint_{\gamma_k} \frac{d w}{2\pi i} e^{\xi(\bm{t}, w^{-1})} \frac{w^{-j}\mathcal{Y}_k(w)}{w - v_k}\; .
 \end{equation}
 We can now carry out the integration
 \begin{equation}
   \begin{split}
     \mathcal{K}_{kj}
     = & \oint_{\gamma_k} \frac{d w}{2\pi i} \frac{w^{n-j}}{\prod_{s} (w - z_s)}
-    \frac{\mathcal{Y}_k(w)}{w - v_k} = \sum_{\ell =1}^n \frac{z_l^{n-j}}{\prod_{s\neq \ell} (z_\ell - z_s)}
+    \frac{\mathcal{Y}_k(w)}{w - v_k} = \sum_{\ell =1}^n \frac{z_\ell^{n-j}}{\prod_{s\neq \ell} (z_\ell - z_s)}
     \frac{\mathcal{Y}_k(z_\ell)}{z_\ell - v_k}\\
     & = \sum_{\ell = 1}^n  \Omega_{k \ell} \left( \frac{z_\ell^{n-j}}{\prod_{s\neq \ell} (z_\ell - z_s)} \right)\; ,
   \end{split}
@@ -1198,7 +1153,7 @@ Thus the matrix product is
 Consequently, we have
 \begin{equation}
   \begin{split}
-  \det \bm{\mathcal{K}} & = \det(\bm{\Omega}) \det_{l,j}\left( \frac{z_l^{n-j}}{\prod_{j\neq l} (z_l - z_j)}\right) \\
+  \det \bm{\mathcal{K}} & = \det(\bm{\Omega}) \det_{l,j}\left( \frac{z_l^{n-j}}{\prod_{s\neq l} (z_l - z_s)}\right) \\
   & = \det(\bm{\Omega}) \det_{l, j}(z_l^{n-j}) \prod_{\substack{j, l =1 \\ j \neq l}}^n (z_l - z_j)^{-1} \; .
   \end{split}
 \end{equation}
@@ -1217,7 +1172,7 @@ Combining all these expressions, we finally see that
   \det \bm{\mathcal{K}} = \frac{\det \bm{\Omega}}{\Delta(\bm{z})}\; ,
 \end{equation}
 then \(\bm{\tau}(\bm{z}, \bm{v}) = \det\bm{\mathcal{K}}\), that is
-preciselly the expression~(\ref{eq:slav-tau-function}) for a fixed
+precisely the expression~(\ref{eq:slav-tau-function}) for a fixed
 \(\ell\). \\ \qed
 
 \begin{lemma}
@@ -1228,13 +1183,12 @@ preciselly the expression~(\ref{eq:slav-tau-function}) for a fixed
 \end{lemma}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Baker-Akhiezer in \(z\)-coordinates}
+\subsection{Baker--Akhiezer in \(z\)-coordinates}
 
 {\color{blue}
-To define the shift away from the Miwa locus, we first specify an extension to
-independent times. With \(\bm v\) fixed, assume that the holomorphic extensions
-of all \(\Omega_k(w)\) are holomorphic in a disk \(|w|<R\) containing the
-origin and all \(z_s\). Choose a fixed positively oriented circle
+We now recover the independent-time extension of Section~3 from
+the moments. In the disk of holomorphy specified there choose a fixed
+positively oriented circle
 \(\gamma:|w|=r\), with \(\max_s|z_s|<r<R\), and set
 \(\gamma_k=\gamma\) for every \(k\). We define
 \begin{equation}
@@ -1251,9 +1205,36 @@ the exponential is represented by the rational function in
 Proposition~\ref{prop:integral-rep}, and that proposition identifies this
 determinant with the original alternant quotient. We use this extension in the
 shifted expression below, keeping the contour fixed under the shift.
+
+To verify agreement with Section~3 for independent times, define
+\(e^{\xi(\bm t,x)}=\sum_{d\ge0}h_d(\bm t)x^d\), with \(h_d=0\) for
+\(d<0\). Extracting the residue coefficientwise gives
+\[
+ \mathcal K_{kj}=\sum_{m\ge0}a_{km}h_{m+1-j}(\bm t)
+ =\partial_{t_1}^{j-1}\mathcal K_{k1}.
+\]
+Cauchy--Binet now pairs each coefficient minor \(c_\lambda\) with
+\(\det_{i,j}[h_{m_i+1-j}]\). Reversing both rows and columns gives
+\(\det_{i,j}[h_{\lambda_i-i+j}]=s_\lambda(\bm t)\) by Jacobi--Trudi.
+This proves agreement at every weight. In particular the moment
+determinant is itself a Wronskian in \(t_1\) with the higher times
+fixed, distinct from the Wronskian in \(w\) of Section~4.
+
+{\color{revisiongreen}
+More explicitly, put \(f_k(\bm t)=\mathcal K_{k1}
+=\sum_{m\ge0}a_{km}h_m(\bm t)\). Then
+\(\bm\tau=\det_{k,j}[\partial_{t_1}^{j-1}f_k]\).
+Differentiating the generating function gives
+\(\partial_{t_p}h_m=h_{m-p}=\partial_{t_1}^{p}h_m\).
+Thus the \(f_k\) satisfy the linear dispersion relations
+\[
+  \partial_{t_p}f_k=\partial_{t_1}^{p}f_k,\qquad
+  p\ge1,\quad k=1,\ldots,n\; .
+\]
+}
 }
 
-The Baker-Akhiezer (BA) function is defined through the
+The Baker--Akhiezer (BA) function is defined through the
 Japanese formula~\cite{Babelon:2003qtg, Harnad:2021tau, Zabrodin2018}.
 \begin{equation}
 \label{eq:ba-function}
@@ -1279,12 +1260,17 @@ therefore
     & = \frac{w^{n-1}}{\lambda } \left( \lambda w - 1 \right)  \prod_{j=1}^n \frac{1}{w -  z_j} \; .
   \end{split}
 \end{equation}
+\textcolor{revisiongreen}{On \(|w|=r\), the Miwa series converges
+uniformly since \(\max_j|z_j|<r\). The logarithmic series for the
+shift also converges uniformly when \(|\lambda|>r^{-1}\). The rational
+expression gives the meromorphic continuation of the shifted exponential.
+The shift identity also holds formally in \(\lambda^{-1}\).}
 
 Finally, we express the shifted tau functions
 \begin{subequations}
 \begin{equation}
   \bm{\tau}(\bm{t} - [\lambda^{-1}], \bm{v}) =
-  \det_{j,k}\left[
+  \det_{k,j}\left[
   \oint_{\gamma_k} \frac{dw}{2\pi i} e^{\xi(\bm{t}, w^{-1})} \frac{w^{- j -1} ( \lambda w - 1) \mathcal{Y}_k(w)}{\lambda(w - v_k)} 
   \right]
 \end{equation}
@@ -1292,9 +1278,9 @@ in terms of the \(z\)-coordinates as
 \begin{equation}
 \begin{split}
   \bm{\tau}(\bm{z}, \bm{v}; \lambda^{-1})
-  & = \det_{j,k}\left[\oint_{\gamma_k} \frac{dw}{2\pi i} 
+  & = \det_{k,j}\left[\oint_{\gamma_k} \frac{dw}{2\pi i}
     \frac{( \lambda w - 1) w^{n-j-1}\mathcal{Y}_k(w)}{\lambda(w - v_k)} \prod_{s=1}^n \frac{1}{w - z_s} \right]\\
-  & = \det_{j,k}\left[
+  & = \det_{k,j}\left[
     \oint_{\gamma_k} \frac{dw}{2\pi i}  
     \frac{w^{n-j-1}\widehat{\mathcal{Y}}_k(w; \lambda)}{(w - v_k)} \prod_{s=1}^n \frac{1}{w - z_s} 
     \right]\; ,
@@ -1387,8 +1373,7 @@ proportional to the Slavnov product, that is,
     \left( \frac{z_l^{n-j}}{\prod_{s\neq l} (z_l - z_s)} \right)\\
     = \frac{\det(\widehat{\bm{\Omega}})}{\Delta(\bm{z})}\;. 
 \end{equation}
-The determinant above is itself a tau function, but we can also write
-it as
+Factoring the scalar multiplier out of each column gives
 \begin{equation}
     \det \widehat{\bm{\mathcal{K}}} = 
     \frac{\det(\bm{\Omega})}{\Delta(\bm{z})}
@@ -1403,10 +1388,10 @@ symmetric polynomials \(\sigma_p^{(n)}\); that is,
 \end{equation}
 where \( \bm{z}^{-1} = \{z_1^{-1}, z_2^{-1}, \dots , z_n^{-1}\}\). 
 
-Collecting all these facts, we finally write the Baker-Akhiezer
+Collecting all these facts, we finally write the Baker--Akhiezer
 function as
 \begin{equation}
-  \psi(\lambda; \bm{z}, \bm{v}) =
+  \psi(\bm{z}, \bm{v};\lambda) =
   e^{\xi(\bm{t}, \lambda)}  \left[ 1 + 
   \sum_{p=1}^n (-1)^p \lambda^{-p} \sigma_p^{(n)}(\bm{z}^{-1})
     + \frac{1}{\bm{\tau}(\bm{z}, \bm{v})}
@@ -1426,11 +1411,9 @@ zeros of the reduced function.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Baker-Akhiezer in \(t\)-coordinates}
+\subsection{Baker--Akhiezer in \(t\)-coordinates}
 
-In this section, we find a better expression for the Baker-Akhiezer
-function. Our main goal now is to reconsider the above calculations
-\textcolor{blue}{using the independent KP times}.
+We now compute the Baker--Akhiezer function in independent KP times.
 
 Let us begin our exploration with the definitions~(\ref{eq:k-matrix})
 and~(\ref{eq:k-tilde}). Let us write
@@ -1486,7 +1469,7 @@ Combining these results, we find that the shifted tau-functions are
   \det \left( \mathbb{1} + \frac{1}{\lambda}
   \bm{\mathcal{K}}^{-1} \check{\bm{\mathcal{K}}} \right)\; .
 \end{equation}
-We finally conclude that the Bakher-Akhiezer
+We finally conclude that the Baker--Akhiezer
 function~(\ref{eq:ba-function}) can be written as
 \begin{equation}
 \label{eq:ba-fredholm}
@@ -1518,7 +1501,6 @@ This agrees with the first-order expansion of
 }
 
 Let us now use the elementary property
-\begin{subequations}
 \begin{equation}
   \begin{split}
     \det \left( \mathbb{1} + \frac{1}{\lambda} \bm{\mathcal{M}}\right)
@@ -1527,7 +1509,6 @@ Let us now use the elementary property
     & = \prod_{l=1}^n \left( 1 + \frac{\mu_l}{\lambda} \right) \; ,
   \end{split}
 \end{equation}
-\end{subequations}
 \textcolor{blue}{Here \(\bm\mu=\{\mu_l\}_{l=1}^n\) denotes the eigenvalues
 of \(\bm{\mathcal{M}}\), counted with algebraic multiplicity; no
 diagonalizability assumption is required. They depend on \(\bm v\) and
@@ -1572,7 +1553,7 @@ in the entries of \(\bm q\). For example,
 \end{equation}
 }
 
-Then, we write the Baker-Akhiezer as 
+Then, we write the Baker--Akhiezer as
 \begin{equation}
 \label{eq:ba-nindependent}
   \psi(\bm{t},\bm{v}; \lambda) = e^{\xi(\bm{t}, \lambda)}
@@ -1634,34 +1615,42 @@ Indeed, inserting
 \(\psi(\bm t,\bm v;w^{-1})=e^{\xi(\bm t,w^{-1})}\det(I-wC)\)
 reduces the integral to the \(k\)-th component of
 \(\bm m_{n+1}-\sum_{j=1}^n c_j\bm m_j\).
-All integrals retain the fixed-contour, coefficientwise prescription above.
-In the notation
-\begin{equation}
-  \varrho_k(\lambda) = \frac{\mathcal{Y}_k(\lambda)}{\lambda - v_k}\;, \qquad k = 1, \dots, n\;,
-\end{equation}
-the relation reads
-\begin{equation}
-  \oint_{\gamma_k} \frac{d\lambda}{2\pi i}\, \lambda^{-n-1}
-  \psi(\bm{t}, \bm{v}; \lambda^{-1})\, \varrho_k(\lambda) = 0\;, 
-\end{equation}
-while the defining moment determinant is
-\begin{equation}
-  \bm{\tau}(\bm{t}, \bm{v}) =
-    \det_{j,k}\left(
-    \oint_{\gamma_k} \frac{d \lambda}{2\pi i} e^{\xi(\bm{t}, \lambda^{-1})} \lambda^{-j}\varrho_k(\lambda) \right)\; ,
-\end{equation}
-The finite expansion of the reduced Baker--Akhiezer function and the
-orthogonality relation are consequences of this moment construction.
-A precise comparison with the soliton-like solutions
-of~\cite{Zabrodin2018} is needed before asserting that this construction
-extends that class.
+
+{\color{revisiongreen}
+For formal times we first multiply the orthogonality relation by
+\(\bm\tau(\bm t,\bm v)\). By~\eqref{eq:ba-function} this replaces
+\(\psi(\bm t,\bm v;w^{-1})\) in the integrand by
+\(e^{\xi(\bm t,w^{-1})}\bm\tau(\bm t-[w],\bm v)\).
+Each column of the shifted moment matrix is affine in \(w\), so
+\(\bm\tau(\bm t-[w],\bm v)\) is a polynomial in \(w\) of degree at most \(n\).
+We can then integrate coefficientwise on the fixed contour even when
+\(\bm\tau(\bm 0,\bm v)=0\). Division by \(\bm\tau\) takes place in
+the localization specified above.}
+
+For polynomial \(\Omega_k(w)=\sum_{m=0}^{L+n-1}a_{km}w^m\) we can make a more precise comparison
+with the rational solutions of~\cite[Sec.~3.6.3,
+Eqs.~(3.29)--(3.33)]{Zabrodin2018}. In that normalization put
+\(\Psi(\bm t,\lambda)=\lambda^n\psi(\bm t,\bm v;\lambda)\).
+The orthogonality conditions above become
+\[
+ 0=\oint_\gamma\frac{dw}{2\pi i w}\,\Psi(\bm t,w^{-1})\Omega_k(w)
+ =\sum_{m=0}^{L+n-1}\frac{a_{km}}{m!}
+   \left.\partial_\lambda^m\Psi(\bm t,\lambda)\right|_{\lambda=0}.
+\]
+Thus all derivative conditions are imposed at the origin. The columns
+in the determinant of~\cite[Eq.~(3.33)]{Zabrodin2018} occur in the
+reverse order to ours, giving only the constant sign
+\((-1)^{n(n-1)/2}\). The polynomial case therefore belongs to this
+known class, with the derivative data supplied by the Bethe ansatz.
+For general holomorphic functions the contour conditions need not
+reduce to a finite set of derivative orders.
 }
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Remarks}
 
-Let us finish this section with two important observations. 
+Let us finish this section with two observations.
 
 \begin{remark}[Grassmannian Realization]
 {\color{blue}
@@ -1767,7 +1756,8 @@ of Bethe roots. Since the coefficients in this expansion depend on
 the spectral parameters, the identity alone does not establish a
 basis of Slavnov products. Second, when the \(\Omega_j\) are
 holomorphic near \(w\), the limit \(z_1,\ldots,z_n\to w\) gives
-a Wronskian divided by \(\prod_{j=1}^{n-1}j!\). This determines the
+a Wronskian divided by \(\prod_{j=1}^{n-1}j!\).
+\textcolor{revisiongreen}{For \(|w|<R\),} this determines the
 restriction of the tau function to the curve \(t_p=nw^p/p\).
 In particular, differentiation along this curve varies the higher
 KP times as well as \(t_1\).
@@ -1788,7 +1778,9 @@ constant term one. The contour orthogonality conditions of
 Section~5.3 determine its remaining coefficients uniquely, since
 the corresponding linear system has the invertible moment matrix
 \(\bm{\mathcal K}\). Thus the same moments that give the Slavnov
-determinant also determine the coefficients of the wave function.
+determinant also determine the coefficients of the wave function. In polynomial realizations these
+conditions identify the rational KP solution through the Taylor
+coefficients of the \(\Omega_j\).
 
 A thermodynamic interpretation requires a choice of spin chain
 and a sequence of Bethe states as the chain length grows.
@@ -1820,7 +1812,9 @@ improve the English and presentation. These discussions contributed
 in particular to the revisions of Sections~3--5 concerning the
 expansion in minors, the interpretation of the homogeneous limit,
 the Grassmannian realization of the tau functions, and the analysis
-of the Baker--Akhiezer function.
+of the Baker--Akhiezer function. I also used this assistance in checking
+the relation between the Schur and moment formulas, comparing the results
+with the literature, and performing symbolic tests.
 % After completing the independent review, uncomment the following sentence.
 % I have independently reviewed and verified the resulting modifications.
 I take full responsibility for the scientific content of this work.
@@ -1834,6 +1828,20 @@ research environment and for their support of this work.
 
 
 \bibliographystyle{utphys}
+% Highlight the revised entries locally, leaving the BibTeX data reusable.
+\begingroup
+\newcommand{\revisedrefs}{Foda:2010,Zinnjustin2009,Zabrodin2018}
+\ExplSyntaxOn
+\cs_set_eq:NN \reviewbibitem \bibitem
+\RenewDocumentCommand \bibitem { o m }
+  {
+    \clist_if_in:NnTF \revisedrefs {#2}
+      { \color{revisiongreen} \hypersetup{urlcolor=revisiongreen} }
+      { \normalcolor \hypersetup{urlcolor=myPurple} }
+    \IfNoValueTF{#1}{\reviewbibitem{#2}}{\reviewbibitem[#1]{#2}}
+  }
+\ExplSyntaxOff
 \bibliography{bib-database.bib}
+\endgroup
 
 \end{document}
