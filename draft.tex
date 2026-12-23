@@ -35,7 +35,7 @@ Volta Redonda, RJ, Brazil}
 \begin{abstract}
  We study partially on-shell scalar products of Bethe states in rational
  models admitting the Belliard--Slavnov determinant representation.
- \textcolor{blue}{For fixed on-shell roots, we show that the normalized
+ For fixed on-shell roots, we show that the normalized
  product is a Miwa specialization of a KP tau function when the row
  functions are linearly independent and holomorphic on a disk about
  the origin containing the off-shell parameters. We expand the product
@@ -46,7 +46,7 @@ Volta Redonda, RJ, Brazil}
  We use its moments to obtain a finite determinant and orthogonality
  conditions for the Baker--Akhiezer function. In polynomial realizations
  the Bethe data specify derivative conditions at the origin for a
- rational KP solution.}
+ rational KP solution.
 \end{abstract}
 
 \keywords{Integrability, field theories, lattice models, correlation functions, bethe ansatz}
@@ -68,7 +68,6 @@ Volta Redonda, RJ, Brazil}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-{\color{blue}
 In the Algebraic Bethe Ansatz, scalar products of Bethe states enter
 the calculation of norms and correlation functions~\cite{Korepin:1993kvr}.
 Of particular interest here is the scalar product of an on-shell
@@ -129,7 +128,6 @@ study the Baker--Akhiezer function, first in Miwa variables and then
 in independent times. We conclude that section with remarks on the
 Grassmannian realization and the large-\(n\) limit. Section~6
 discusses the results and some open questions.
-}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -137,10 +135,10 @@ discusses the results and some open questions.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\textcolor{red}{This section recalls the determinant representation of partially on-shell scalar
+This section recalls the determinant representation of partially on-shell scalar
 products established by Belliard and Slavnov~\cite{Belliard:2019bfz}. We specify the assumptions and
 conventions needed below, emphasizing the analytic behavior at the Bethe roots that will enter our
-construction of KP tau functions.}
+construction of KP tau functions.
 
 Let us start with \(n+1\) pairwise distinct complex parameters \(\bm{u} = (u_j)_{j=1}^{n+1}\), and define
 \(n+1\) sets \(\bm{u}_j=\bm{u}\setminus \{u_j\}\). In the Algebraic Bethe Ansatz
@@ -148,8 +146,8 @@ context~\cite{Korepin:1993kvr, Slavnov:2019aba}, we can now define \(n+1\) off-s
 \(\ket{\Psi(\bm{u}_j)}\), i.e., Bethe states where the algebraic Bethe equations are not imposed on
 the parameters \(\bm{u}_j\). Additionally, we must also consider a set of Bethe roots \(\bm{v} = \{
 v_k \}_{k=1}^n\), that is, parameters \(\bm{v}\) that satisfy the algebraic Bethe
-equations. \textcolor{red}{Moreover, let us define \(n\) sets \(\bm{v}_j = \bm{v}\setminus
-\{v_j\}\).} Finally, we define the on-shell Bethe vectors \(\ket{\Psi(\bm{v})}\).
+equations. Moreover, let us define \(n\) sets \(\bm{v}_j = \bm{v}\setminus
+\{v_j\}\). Finally, we define the on-shell Bethe vectors \(\ket{\Psi(\bm{v})}\).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -181,18 +179,18 @@ expanded as
   \mathcal{T}(u_j)\ket{\Psi(\bm{u}_j)}  = \sum_{k=1}^{n+1} L_{jk} \ket{\Psi(\bm{u}_k)} \; ,
 \end{equation}
 where the off-diagonal coefficients \(L_{jk}\), \(k\neq j\), multiply
-the unwanted terms~\cite{Slavnov:2019aba}. \textcolor{red}{
+the unwanted terms~\cite{Slavnov:2019aba}.
   Writing \(L_{jj}=\Lambda(u_j;\bm u_j)\), where \(\Lambda\) denotes
   the eigenvalue formula evaluated at arbitrary Bethe parameters, the off-shell action takes the
-  form}
+  form
 \begin{equation}
-  \mathcal{T}(u_j)\ket{\Psi(\bm{u}_j)} =  \Lambda(u_j; \bm{u}_j) \ket{\Psi({\color{red} \bm{u}_j})} + 
+  \mathcal{T}(u_j)\ket{\Psi(\bm{u}_j)} =  \Lambda(u_j; \bm{u}_j) \ket{\Psi(\bm{u}_j)} +
   \sum_{\substack{k=1\\ k\neq j}}^{n+1} L_{jk} \ket{\Psi(\bm{u}_k)} \; . 
 \end{equation}
 \end{subequations}
-\textcolor{red}{The Bethe equations for \(\bm{u}_j\) cancel the unwanted terms, leaving only the
+The Bethe equations for \(\bm{u}_j\) cancel the unwanted terms, leaving only the
 term proportional to \(|\Psi(\bm u_j)\rangle\). Its coefficient \(L_{jj}=\Lambda(u_j;\bm{u}_j)\)
-then becomes the transfer-matrix eigenvalue.}
+then becomes the transfer-matrix eigenvalue.
 
 We shall specify the off-shell action used here in Section~2.2.
 
@@ -230,7 +228,7 @@ Putting all these facts together, we can write the
 expression~(\ref{eq:scalar-prod}) as
 \begin{equation}
   \sum_{k=1}^{n+1} L_{jk} \bm{\zeta}_k  = 
-  \Lambda(u_j; {\color{red}\bm{v}}) \bm{\zeta}_j\quad \Rightarrow \quad
+  \Lambda(u_j; \bm{v}) \bm{\zeta}_j\quad \Rightarrow \quad
   \sum_{k=1}^{n+1} M_{jk} \bm{\zeta}_k = 0 \; ,
 \end{equation}
 where we have defined the coefficients
@@ -265,16 +263,15 @@ with \(\Lambda_j \equiv \Lambda(u_j; \bm{v})\), and
 This completes the proof of their proposition. 
 \qed
 
-\textcolor{red}{Assuming
+Assuming
 \(\operatorname{rank}(\bm M)=n\), the kernel is one-dimensional and is spanned by any nonzero
-column of \(\operatorname{adj}(\bm M)\), whose entries are signed cofactors.}
+column of \(\operatorname{adj}(\bm M)\), whose entries are signed cofactors.
 
-\textcolor{red}{
 The linear system determines the scalar products only up to a common factor. Their physical
 normalization requires additional information about the Bethe vectors. Motivated by the work of Foda
 and Wheeler~\cite{Foda:2009zz,Wheeler:2010vmq}, we extract the prefactor in the determinant
 representation and investigate the KP tau-function structure of the resulting normalized scalar
-products.}
+products.
 
 To identify the KP structure we need the dependence of the determinant
 entries on the off-shell parameters. We restrict ourselves to the rational
@@ -290,7 +287,7 @@ Let us start with an R-matrix of the form
 \end{equation}
 where \(c\) is a non-zero constant, \(\mathbb{1}\) is the identity and
 \(\mathcal{P}\) is the permutation operator~\cite{Slavnov:2019aba}.
-\textcolor{red}{We consider rational models whose transfer-matrix eigenvalues have the form}
+We consider rational models whose transfer-matrix eigenvalues have the form
 \begin{equation}
   \Lambda(z, \bm{v}) = g(z, \bm{v}) \mathcal{Y}(z; \bm{v})\; ,
 \end{equation}
@@ -303,18 +300,20 @@ Additionally, we have the product
 Now, it is easy to see that each Bethe root \( v_i \in \bm{v}\) is a pole of
 \(g(z;\bm{v})\).
 
-\textcolor{red}{We restrict to nonzero
+We restrict to nonzero
   on-shell Bethe vectors with pairwise distinct roots, and assume that the chosen normalization of
   \(\mathcal{T}(z)\) is holomorphic in a neighborhood of each root in \(\bm{v}\). The corresponding
-  eigenvalue \(\Lambda(z;\bm v)\) is therefore holomorphic at the Bethe roots.}
+  eigenvalue \(\Lambda(z;\bm v)\) is therefore holomorphic at the Bethe roots.
 
 
-\textcolor{red}{Since the roots are pairwise distinct and \(\Lambda(z;\bm{v})\) is holomorphic
+Since the roots are pairwise distinct and \(\Lambda(z;\bm{v})\) is holomorphic
 near each Bethe root, the representation \(\Lambda(z;\bm{v})=g(z,\bm{v})\mathcal Y(z;\bm{v})\) implies
 \begin{equation}
 \mathcal Y(v_i;\bm{v})=0,\qquad i=1,\dots,n.
 \end{equation}
-Thus the apparent poles of the eigenvalue at the Bethe roots are removable.}
+The zero of \(\mathcal Y(z;\bm v)\) at each \(v_i\) cancels the simple pole of
+\(g(z,\bm v)\). Thus the apparent pole in the expression for \(\Lambda(z;\bm v)\)
+at \(z=v_i\) is a removable singularity.
 
 Since \(\mathcal Y\) is affine in each root, its monomials in the roots
 are square-free. Symmetry assigns the same coefficient to all monomials
@@ -326,11 +325,10 @@ of a given degree. Thus
 where \(\sigma_p^{(n)}(\bm{v})\) are elementary symmetric polynomials in \(\bm{v}\), and
 \(\alpha_p(z)\) are free functional parameters.  The most important point for us is that the
 functions \(\alpha_p(z)\), and consequently the \(\mathcal{Y}\)-function, are
-\textcolor{red}{holomorphic in a neighborhood of each Bethe root}. The XXX spin chain discussed
-in~\cite{Belliard:2019bfz} \textcolor{red}{gives an example of a polynomial realization satisfying
-  this regularity assumption.}
+holomorphic in a neighborhood of each Bethe root. The XXX spin chain discussed
+in~\cite{Belliard:2019bfz} gives an example of a polynomial realization satisfying
+  this regularity assumption.
 
-{\color{blue}
 We use the off-shell action of~\cite[Eq.~(3.8)]{Belliard:2019bfz}.
 For \(k\ne j\) the coefficient can be written as
 \[
@@ -341,7 +339,6 @@ Here we evaluate the eigenvalue formula off shell, assuming the
 \(g(z,u_k)\) has a pole, so the residue equals
 \(c\,g(u_k,\bm u_j\setminus\{u_k\})\mathcal Y(u_k;\bm u_j)\).
 Including the diagonal term \(L_{jj}=\Lambda(u_j;\bm u_j)\), we obtain
-}
 \begin{equation}
   L_{jk} = g(u_k, \bm{u}_k) \mathcal{Y}(u_k; \bm{u}_j)\; ,
 \end{equation}
@@ -356,14 +353,14 @@ given by
 \end{equation}
 Let us now explain the different terms in this expression.  First of all, \(\phi(\bm{v})\) is a
 function of the Bethe roots and its particular form is not important in our analysis and we only
-impose that \textcolor{red}{\(\phi(\bm v)\ne 0\)}. \textcolor{red}{ To connect with the notation of
+impose that \(\phi(\bm v)\ne 0\). To connect with the notation of
   Belliard–Slavnov, we denote their prefactor by \(\tilde{\Delta}\), reserving \(\Delta\) for the
-  ordinary Vandermonde determinant}. Therefore
+  ordinary Vandermonde determinant. Therefore
 \begin{equation}
   \tilde{\Delta}(\bm{u}_\ell) = \prod_{\substack{u_j, u_k \in \bm{u}_\ell \\ j>k}} \frac{c}{u_j - u_k}\; .
 \end{equation}
-\textcolor{red}{Thus \(\tilde\Delta(\bm u_\ell)=c_0/\Delta(\bm u_\ell)\), where \(c_0=c^{n(n-1)/2}\)
-  and \(\Delta(\bm u_\ell)=\prod_{j>k}(u_j-u_k)\) is the Vandermonde determinant.}
+Thus \(\tilde\Delta(\bm u_\ell)=c_0/\Delta(\bm u_\ell)\), where \(c_0=c^{n(n-1)/2}\)
+  and \(\Delta(\bm u_\ell)=\prod_{j>k}(u_j-u_k)\) is the Vandermonde determinant.
 
 We now define the \(n\times (n+1)\) matrix \(\bm{\Omega}\) by specifying its components
 \begin{equation}
@@ -371,14 +368,14 @@ We now define the \(n\times (n+1)\) matrix \(\bm{\Omega}\) by specifying its com
   \Omega_{jk}(u_k; \bm{v}) = g(u_k, v_j) \mathcal{Y}(u_k; \{u_k, \bm{v}_j\})\; ,
   \quad j= 1, \dots, n\; , \quad k =1, \dots, n+1\; .
 \end{equation}
-\textcolor{red}{Although this expression contains the factor \(1/(u_k-v_j)\), its singularity at
+Although this expression contains the factor \(1/(u_k-v_j)\), its singularity at
   \(u_k=v_j\) is removable. Indeed, the function \(\mathcal{Y}(u_k;\{u_k,\bm{v}_j\})\) is holomorphic near this point and satisfies
    \begin{equation}
    \left.\mathcal{Y}(u_k;\{u_k,\bm{v}_j\})\right|_{u_k=v_j} =\mathcal{Y}(v_j;\bm{v})=0.
    \end{equation}
 The continued value at \(u_k=v_j\) is
 \(c\,\left.\frac{d}{dz}\mathcal Y(z;\{z,\bm v_j\})\right|_{z=v_j}\).
-Both occurrences of \(z\) enter this derivative.}
+Both occurrences of \(z\) enter this derivative.
 
 The quantities \(\hat{\Omega}_\ell\) are minors of
 \(\bm{\Omega}\) with the \(\ell\)-th column excluded, in other words,
@@ -462,7 +459,8 @@ Putting all these facts together, we have
 \end{split}
 \end{equation}
 The factor \((z - v_j)^{-1}\) introduces the dependence on the Bethe root \(v_j\).  
-\textcolor{red}{Moreover, the pole at \(z = v_j\) is removable, since \(\mathcal{Y}_j(v_j)=0\).}
+Since \(\mathcal{Y}_j\) is holomorphic near \(v_j\) and
+\(\mathcal{Y}_j(v_j)=0\), the singularity of \(\Omega_j\) at \(z=v_j\) is removable.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Alternant determinant expression for the Slavnov products}
@@ -518,10 +516,10 @@ we have
 \end{equation}
 It is convenient to write \(\bm{z}^{(\ell)} = (z^{(\ell)}_1, z^{(\ell)}_2, \dots, z^{(\ell)}_n) =
 \bm{u}_{\ell}\). Moreover, it is worth noting that the normalized Slavnov product
-\(\bm{\tau}^{(\ell)}\) is completely independent of the parameter \(u_\ell\). \textcolor{red}{These functions are
+\(\bm{\tau}^{(\ell)}\) is completely independent of the parameter \(u_\ell\). These functions are
 evaluations of the same determinant quotient on different, overlapping subsets of \(\bm{u}\), that is
 \(\bm{z}^{(\ell)} \cap \bm{z}^{(\ell')} = \bm{u} \setminus
-\{ u_\ell, u_{\ell'}\} \).}
+\{ u_\ell, u_{\ell'}\} \).
 
 Consequently, we write the normalized Slavnov products as 
 \begin{equation}
@@ -534,21 +532,19 @@ Consequently, we write the normalized Slavnov products as
 \end{split}
 \end{equation}
 
-{\color{blue}
 We now specify the hypotheses for the KP interpretation of
 \eqref{eq:slav-tau-function}. Suppose that the \(\Omega_i\) are linearly
 independent and holomorphic on a disk \(|z|<R\) containing the off-shell
 parameters. Regularity at the Bethe roots alone does not imply this
 assumption.
 
-{\color{revisiongreen}
 For linear independence it suffices that \(\operatorname{rank}(\bm M)=n\)
 for one generic choice of \(u_1,\ldots,u_{n+1}\) in the disk.
 Indeed, the invertible row transformation in~\cite[Eqs.~(3.19)--(3.22)]{Belliard:2019bfz}
 gives one zero row and, up to nonzero row and column factors, the
 matrix \([\Omega_j(u_k)]\) of~\eqref{eq:omega-matrix-def}. Its \(n\)
 rows are then independent, so no nontrivial linear relation among
-the \(\Omega_j\) can hold throughout the disk.}
+the \(\Omega_j\) can hold throughout the disk.
 
 Write \(\Omega_i(z)=\sum_{m\geq0}a_{im}z^m\).
 Suppressing \(\ell\), set \(t_p=\sum_k z_k^p/p\).
@@ -578,7 +574,6 @@ Here the times are independent formal variables of weights
 \(\deg t_p=p\), so each weight involves finitely many partitions.
 We use this extension throughout. Its restriction to \(n\) Miwa variables
 alone cannot detect terms with \(\ell(\lambda)>n\).
-}
 
 
 
@@ -686,11 +681,11 @@ defined the object
 \frac{1}{\Delta(\bm{z}_l)} \det[\hat{\bm{\Omega}}_{(j)r}((\bm{z}_l)_s)]_{r,s=1}^{n-1}\; .
 \end{equation}
 
-\textcolor{red}{Each function \(\tilde{\bm{\tau}}_j(\bm{z}_l,\bm{v})\) is itself an alternant
+Each function \(\tilde{\bm{\tau}}_j(\bm{z}_l,\bm{v})\) is itself an alternant
   determinant divided by a Vandermonde and hence has the same KP interpretation as above. Thus,
   equation~(\ref{eq:slavnov-tauexp}) expresses the normalized Slavnov product in terms of tau
   functions constructed from \((n-1)\times(n-1)\) minors. These functions are independent of the
-  omitted variable \(z_l\).} The retained row functions are linearly
+  omitted variable \(z_l\). The retained row functions are linearly
 independent as a subset of the original family. For \(n=1\) the empty
 minor and its Vandermonde are both one.
 
